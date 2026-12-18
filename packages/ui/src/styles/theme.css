@@ -101,8 +101,6 @@
     --switch-on-border: color-mix(in oklab, var(--color-primary-500) 50%, transparent);
     --switch-off-bg: color-mix(in oklab, #fff 20%, transparent);
     --switch-off-border: color-mix(in oklab, #fff 20%, transparent);
-    --brand-mark-from: var(--color-primary-500);
-    --brand-mark-to: var(--color-indigo-600);
   }
 
   [data-theme="light"] {
@@ -192,8 +190,6 @@
     --switch-on-border: #4338ca;
     --switch-off-bg: #cbd5e1;
     --switch-off-border: #94a3b8;
-    --brand-mark-from: var(--color-primary-500);
-    --brand-mark-to: var(--color-indigo-600);
   }
 
   /* 主题切换图标：两个都渲染，CSS 只显示匹配当前主题的那个 */

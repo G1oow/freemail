@@ -1,7 +1,6 @@
 import * as React from "react";
-import { EnvelopeSimple as Mail } from "@phosphor-icons/react";
 import { BRAND_NAME } from "@freemail/ui/brand";
-import { Icon } from "@freemail/ui/components/ui/icon";
+import { BrandMark } from "@freemail/ui/brand-mark";
 import { LoadingButton } from "@freemail/ui/motion/loading-button";
 import { PageShell, isPrivileged, type NavKey } from "./components/page-shell";
 import { LoginPage } from "./features/auth/login-page";
@@ -34,9 +33,7 @@ function computeRedirect(state: SessionState, route: AppRoute): string | null {
 function SplashScreen({ label = "正在加载…" }: { label?: string }) {
   return (
     <div className="flex min-h-dvh flex-col items-center justify-center gap-4 px-4">
-      <span className="flex size-12 items-center justify-center rounded-2xl bg-[linear-gradient(135deg,var(--brand-mark-from),var(--brand-mark-to))] text-white shadow-lg">
-        <Icon icon={Mail} size="xl" />
-      </span>
+      <BrandMark className="size-12 drop-shadow-md" />
       <LoadingButton loading loadingLabel={label} variant="ghost" disabled className="pointer-events-none" />
       <span className="sr-only">{BRAND_NAME}</span>
     </div>

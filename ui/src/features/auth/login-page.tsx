@@ -1,6 +1,7 @@
 import * as React from "react";
-import { EnvelopeSimple as Mail, Key as KeyRound } from "@phosphor-icons/react";
+import { Key as KeyRound } from "@phosphor-icons/react";
 import { BRAND_NAME, BRAND_DESCRIPTION, REPO_URL } from "@freemail/ui/brand";
+import { BrandMark } from "@freemail/ui/brand-mark";
 import { Card } from "@freemail/ui/components/ui/card";
 import { FormField } from "@freemail/ui/components/ui/form-field";
 import { Icon } from "@freemail/ui/components/ui/icon";
@@ -79,9 +80,7 @@ export function LoginPage({ onLoggedIn }: LoginPageProps) {
 
       <div className="w-full max-w-md animate-rise anim-layer">
         <div className="mb-7 text-center">
-          <span className="mx-auto mb-4 flex size-12 items-center justify-center rounded-2xl bg-[linear-gradient(135deg,var(--brand-mark-from),var(--brand-mark-to))] text-white shadow-lg">
-            <Icon icon={Mail} size="xl" />
-          </span>
+          <BrandMark className="mx-auto mb-4 block size-12 drop-shadow-md" />
           <h1 className="text-2xl font-bold tracking-tight text-fg">登录到 {BRAND_NAME}</h1>
           <p className="mt-1.5 text-sm text-fg-45">{BRAND_DESCRIPTION}</p>
         </div>

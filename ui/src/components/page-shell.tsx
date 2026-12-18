@@ -1,6 +1,7 @@
 import * as React from "react";
-import { EnvelopeSimple as Mail, GithubLogo, House, Package, SignOut as LogOut, Users } from "@phosphor-icons/react";
+import { GithubLogo, House, Package, SignOut as LogOut, Users } from "@phosphor-icons/react";
 import { BRAND_NAME, REPO_URL } from "@freemail/ui/brand";
+import { BrandMark } from "@freemail/ui/brand-mark";
 import { Badge, type BadgeProps } from "@freemail/ui/components/ui/badge";
 import { Icon, type IconGlyph } from "@freemail/ui/components/ui/icon";
 import { IconButton } from "@freemail/ui/components/ui/icon-button";
@@ -74,9 +75,7 @@ export function PageShell({ session, active, onLogout, children }: PageShellProp
             to={isMailboxRole ? "/mailbox" : "/"}
             className="flex items-center gap-2 rounded-lg px-1 py-1 outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
           >
-            <span className="flex size-8 items-center justify-center rounded-xl bg-[linear-gradient(135deg,var(--brand-mark-from),var(--brand-mark-to))] text-white shadow-sm">
-              <Icon icon={Mail} size="md" />
-            </span>
+            <BrandMark className="size-8 drop-shadow-sm" />
             <span className="text-sm font-semibold tracking-tight text-fg">{BRAND_NAME}</span>
           </Link>
 
