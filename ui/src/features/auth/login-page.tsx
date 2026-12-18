@@ -1,5 +1,5 @@
 import * as React from "react";
-import { KeyRound, Mail } from "lucide-react";
+import { EnvelopeSimple as Mail, Key as KeyRound } from "@phosphor-icons/react";
 import { BRAND_NAME, BRAND_DESCRIPTION, REPO_URL } from "@freemail/ui/brand";
 import { Card } from "@freemail/ui/components/ui/card";
 import { FormField } from "@freemail/ui/components/ui/form-field";
@@ -77,7 +77,7 @@ export function LoginPage({ onLoggedIn }: LoginPageProps) {
         <ThemeToggle />
       </div>
 
-      <div className="w-full max-w-md animate-rise">
+      <div className="w-full max-w-md animate-rise anim-layer">
         <div className="mb-7 text-center">
           <span className="mx-auto mb-4 flex size-12 items-center justify-center rounded-2xl bg-[linear-gradient(135deg,var(--brand-mark-from),var(--brand-mark-to))] text-white shadow-lg">
             <Icon icon={Mail} size="xl" />

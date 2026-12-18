@@ -1,21 +1,21 @@
 import * as React from "react";
 import {
-  Inbox,
-  Mail,
-  Pencil,
-  RefreshCw,
-  Send,
+  ArrowsClockwise as RefreshCw,
+  EnvelopeSimple as Mail,
+  PaperPlaneTilt as Send,
+  PencilSimple as Pencil,
   ShieldCheck,
+  Tray as Inbox,
   UserMinus,
   UserPlus,
   Users,
-} from "lucide-react";
+} from "@phosphor-icons/react";
 import { Badge } from "@freemail/ui/components/ui/badge";
 import { Button } from "@freemail/ui/components/ui/button";
 import { Card } from "@freemail/ui/components/ui/card";
 import { confirmDialog } from "@freemail/ui/components/ui/confirm-dialog";
 import { EmptyState } from "@freemail/ui/components/ui/empty-state";
-import { Icon, type LucideIcon } from "@freemail/ui/components/ui/icon";
+import { Icon, type IconGlyph } from "@freemail/ui/components/ui/icon";
 import { IconButton } from "@freemail/ui/components/ui/icon-button";
 import { Skeleton } from "@freemail/ui/components/ui/skeleton";
 import {
@@ -44,7 +44,7 @@ function StatCard({
   value,
   tone,
 }: {
-  icon: LucideIcon;
+  icon: IconGlyph;
   label: string;
   value: number;
   tone: string;

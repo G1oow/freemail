@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { CircleHelp, CircleX, TriangleAlert } from "lucide-react";
+import { Question, Warning, XCircle } from "@phosphor-icons/react";
 import { Icon } from "@freemail/ui/components/ui/icon";
 import { Button } from "@freemail/ui/components/ui/button";
 import {
@@ -104,11 +104,11 @@ function useConfirmDialog() {
 function getVariantIcon(variant: ConfirmDialogVariant) {
   switch (variant) {
     case "destructive":
-      return <Icon icon={CircleX} size="lg" className="text-danger-note-fg" />;
+      return <Icon icon={XCircle} size="lg" className="text-danger-note-fg" />;
     case "warning":
-      return <Icon icon={TriangleAlert} size="lg" className="text-warning-note-fg" />;
+      return <Icon icon={Warning} size="lg" className="text-warning-note-fg" />;
     default:
-      return <Icon icon={CircleHelp} size="lg" className="text-primary-400" />;
+      return <Icon icon={Question} size="lg" className="text-primary-400" />;
   }
 }
 

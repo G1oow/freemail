@@ -1,5 +1,5 @@
 import * as React from "react";
-import { Lock } from "lucide-react";
+import { LockSimple as Lock } from "@phosphor-icons/react";
 import { Button } from "@freemail/ui/components/ui/button";
 import { confirmDialog } from "@freemail/ui/components/ui/confirm-dialog";
 import {

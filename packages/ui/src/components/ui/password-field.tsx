@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Eye, EyeOff } from "lucide-react";
+import { Eye, EyeSlash } from "@phosphor-icons/react";
 import { Icon } from "@freemail/ui/components/ui/icon";
 import { FormField } from "@freemail/ui/components/ui/form-field";
 import { IconButton } from "@freemail/ui/components/ui/icon-button";
@@ -30,7 +30,7 @@ const PasswordControl = React.forwardRef<HTMLInputElement, PasswordControlProps>
         onClick={onVisibleChange}
         className="absolute right-1 top-1/2 h-8 w-8 -translate-y-1/2 rounded-lg text-fg-45 hover:text-fg"
       >
-        {visible ? <Icon icon={EyeOff} /> : <Icon icon={Eye} />}
+        {visible ? <Icon icon={EyeSlash} /> : <Icon icon={Eye} />}
       </IconButton>
     </span>
   )

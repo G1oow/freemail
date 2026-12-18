@@ -1,29 +1,29 @@
 import * as React from "react";
 import {
-  CircleCheck,
-  CircleX,
+  ArrowCounterClockwise as RotateCcw,
+  ArrowsClockwise as RefreshCw,
+  CheckCircle as CircleCheck,
   Copy,
+  EnvelopeSimple as Mail,
   Eraser,
-  Forward,
-  KeyRound,
-  LayoutGrid,
+  Key as KeyRound,
   List,
-  Lock,
-  Mail,
+  LockSimple as Lock,
+  MagnifyingGlass as Search,
   Package,
-  Pin,
-  RefreshCw,
-  RotateCcw,
-  Search,
+  PushPin as Pin,
+  ShareFat as Forward,
+  SquaresFour as LayoutGrid,
   Star,
-  Trash2,
-} from "lucide-react";
+  Trash as Trash2,
+  XCircle as CircleX,
+} from "@phosphor-icons/react";
 import { Badge } from "@freemail/ui/components/ui/badge";
 import { Button } from "@freemail/ui/components/ui/button";
 import { Card } from "@freemail/ui/components/ui/card";
 import { confirmDialog } from "@freemail/ui/components/ui/confirm-dialog";
 import { EmptyState } from "@freemail/ui/components/ui/empty-state";
-import { Icon, type LucideIcon } from "@freemail/ui/components/ui/icon";
+import { Icon, type IconGlyph } from "@freemail/ui/components/ui/icon";
 import { IconButton } from "@freemail/ui/components/ui/icon-button";
 import { Input } from "@freemail/ui/components/ui/input";
 import {
@@ -61,7 +61,7 @@ const ALL = "__all__";
 const BATCH_BUTTONS: Array<{
   action: BatchAction;
   label: string;
-  icon: LucideIcon;
+  icon: IconGlyph;
 }> = [
   { action: "allow", label: "批量放行", icon: CircleCheck },
   { action: "deny", label: "批量禁止", icon: CircleX },
@@ -254,7 +254,7 @@ export function MailboxesPage() {
           className={cn(favorite && "text-amber-400")}
           onClick={() => void handleFavorite(mailbox)}
         >
-          <Icon icon={Star} className={cn(favorite && "fill-current")} />
+          <Icon icon={Star} weight={favorite ? "fill" : undefined} className={cn(favorite && "text-amber-400")} />
         </IconButton>
         <IconButton
           compact
@@ -310,7 +310,7 @@ export function MailboxesPage() {
           </Badge>
         ) : null}
         <Badge variant={favorite ? "warning" : "secondary"}>
-          <Icon icon={Star} size="xs" className={cn(favorite && "fill-current")} />
+          <Icon icon={Star} size="xs" weight={favorite ? "fill" : undefined} className={cn(favorite && "text-amber-400")} />
           {favorite ? "已收藏" : "未收藏"}
         </Badge>
         <Badge variant={canLogin ? "success" : "secondary"}>

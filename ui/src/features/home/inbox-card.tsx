@@ -1,4 +1,12 @@
-import { Clock, Copy, Inbox, RefreshCw, Send, Timer, Trash2 } from "lucide-react";
+import {
+  ArrowsClockwise as RefreshCw,
+  Clock,
+  Copy,
+  PaperPlaneTilt as Send,
+  Timer,
+  Trash as Trash2,
+  Tray as Inbox,
+} from "@phosphor-icons/react";
 import { Badge } from "@freemail/ui/components/ui/badge";
 import { Button } from "@freemail/ui/components/ui/button";
 import { Card } from "@freemail/ui/components/ui/card";

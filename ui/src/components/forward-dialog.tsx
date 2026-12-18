@@ -1,5 +1,5 @@
 import * as React from "react";
-import { Forward } from "lucide-react";
+import { ShareFat as Forward } from "@phosphor-icons/react";
 import { Button } from "@freemail/ui/components/ui/button";
 import {
   Dialog,

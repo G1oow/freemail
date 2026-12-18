@@ -1,5 +1,5 @@
 import * as React from "react";
-import { Mail } from "lucide-react";
+import { EnvelopeSimple as Mail } from "@phosphor-icons/react";
 import { BRAND_NAME } from "@freemail/ui/brand";
 import { Icon } from "@freemail/ui/components/ui/icon";
 import { LoadingButton } from "@freemail/ui/motion/loading-button";

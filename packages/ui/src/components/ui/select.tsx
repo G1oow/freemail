@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import * as SelectPrimitive from "@radix-ui/react-select";
-import { Check, ChevronDown, ChevronUp } from "lucide-react";
+import { CaretDown, CaretUp, Check } from "@phosphor-icons/react";
 import { Icon } from "@freemail/ui/components/ui/icon";
 import { cn } from "@freemail/ui/lib/utils";
 
@@ -24,7 +24,7 @@ const SelectTrigger = React.forwardRef<
   >
     {children}
     <SelectPrimitive.Icon asChild>
-      <Icon icon={ChevronDown} size="md" className="shrink-0 opacity-50" />
+      <Icon icon={CaretDown} size="md" className="shrink-0 opacity-50" />
     </SelectPrimitive.Icon>
   </SelectPrimitive.Trigger>
 ));
@@ -39,7 +39,7 @@ const SelectScrollUpButton = React.forwardRef<
     className={cn("flex cursor-default items-center justify-center py-1", className)}
     {...props}
   >
-    <Icon icon={ChevronUp} size="md" />
+    <Icon icon={CaretUp} size="md" />
   </SelectPrimitive.ScrollUpButton>
 ));
 SelectScrollUpButton.displayName = SelectPrimitive.ScrollUpButton.displayName;
@@ -53,7 +53,7 @@ const SelectScrollDownButton = React.forwardRef<
     className={cn("flex cursor-default items-center justify-center py-1", className)}
     {...props}
   >
-    <Icon icon={ChevronDown} size="md" />
+    <Icon icon={CaretDown} size="md" />
   </SelectPrimitive.ScrollDownButton>
 ));
 SelectScrollDownButton.displayName = SelectPrimitive.ScrollDownButton.displayName;
@@ -66,7 +66,7 @@ const SelectContent = React.forwardRef<
     <SelectPrimitive.Content
       ref={ref}
       className={cn(
-        "relative z-50 max-h-[min(var(--radix-select-content-available-height,24rem),24rem)] min-w-[8rem] overflow-hidden rounded-xl border border-ink/10 bg-surface-raised text-fg shadow-md",
+        "anim-layer relative z-50 max-h-[min(var(--radix-select-content-available-height,24rem),24rem)] min-w-[8rem] overflow-hidden rounded-xl border border-ink/10 bg-surface-raised text-fg shadow-md",
         "data-[state=open]:animate-menu-in data-[state=closed]:animate-menu-out",
         "data-[side=bottom]:origin-top data-[side=top]:origin-bottom",
         position === "popper" &&

@@ -1,15 +1,15 @@
 import {
+  ArrowsClockwise as RefreshCw,
   Copy,
-  Dices,
-  Forward,
-  RefreshCw,
-  Send,
-  Settings2,
-  Sparkles,
+  DiceFive as Dices,
+  PaperPlaneTilt as Send,
+  ShareFat as Forward,
+  SlidersHorizontal as Settings2,
+  Sparkle as Sparkles,
   Star,
-  Trash2,
+  Trash as Trash2,
   User,
-} from "lucide-react";
+} from "@phosphor-icons/react";
 import { Button } from "@freemail/ui/components/ui/button";
 import { Card } from "@freemail/ui/components/ui/card";
 import { Icon } from "@freemail/ui/components/ui/icon";
@@ -123,7 +123,11 @@ export function GenerateCard({
               onClick={onToggleFavorite}
               disabled={favoriteBusy || !mailboxInfo?.id}
             >
-              <Icon icon={Star} className={cn(favorite && "fill-current text-amber-400")} />
+              <Icon
+                icon={Star}
+                weight={favorite ? "fill" : undefined}
+                className={cn(favorite && "text-amber-400")}
+              />
               {favorite ? "已收藏" : "收藏邮箱"}
             </Button>
             <Button variant="outline" size="sm" onClick={onForward} disabled={!mailboxInfo?.id}>

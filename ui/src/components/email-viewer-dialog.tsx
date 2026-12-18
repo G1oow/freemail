@@ -1,5 +1,10 @@
 import * as React from "react";
-import { Download, Mail, Send, Trash2 } from "lucide-react";
+import {
+  DownloadSimple as Download,
+  EnvelopeSimple as Mail,
+  PaperPlaneTilt as Send,
+  Trash as Trash2,
+} from "@phosphor-icons/react";
 import { Badge } from "@freemail/ui/components/ui/badge";
 import { Button } from "@freemail/ui/components/ui/button";
 import {

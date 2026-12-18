@@ -1,5 +1,5 @@
 import * as React from "react";
-import { RotateCcw, TriangleAlert } from "lucide-react";
+import { ArrowCounterClockwise as RotateCcw, Warning as TriangleAlert } from "@phosphor-icons/react";
 import { Button } from "@freemail/ui/components/ui/button";
 import { Icon } from "@freemail/ui/components/ui/icon";
 

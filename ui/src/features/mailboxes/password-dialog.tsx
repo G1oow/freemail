@@ -1,5 +1,5 @@
 import * as React from "react";
-import { KeyRound, LockOpen } from "lucide-react";
+import { Key as KeyRound, LockSimpleOpen as LockOpen } from "@phosphor-icons/react";
 import { Button } from "@freemail/ui/components/ui/button";
 import {
   Dialog,

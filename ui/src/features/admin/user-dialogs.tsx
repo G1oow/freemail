@@ -1,5 +1,5 @@
 import * as React from "react";
-import { Mail, Pencil, Trash2, UserMinus, UserPlus } from "lucide-react";
+import { EnvelopeSimple as Mail, PencilSimple as Pencil, Trash as Trash2, UserMinus, UserPlus } from "@phosphor-icons/react";
 import { Button } from "@freemail/ui/components/ui/button";
 import { confirmDialog } from "@freemail/ui/components/ui/confirm-dialog";
 import {

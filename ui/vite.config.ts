@@ -37,7 +37,7 @@ export default defineConfig({
           groups: [
             { name: "react", test: /node_modules[\\/](?:react|react-dom|scheduler)[\\/]/, priority: 30 },
             { name: "radix", test: /node_modules[\\/]@radix-ui[\\/]/, priority: 20 },
-            { name: "icons", test: /node_modules[\\/]lucide-react[\\/]/, priority: 25 },
+            { name: "icons", test: /node_modules[\\/]@phosphor-icons[\\/]/, priority: 25 },
           ],
         },
       },

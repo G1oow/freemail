@@ -1,9 +1,8 @@
 "use client";
 
 import * as React from "react";
-import type { LucideIcon } from "lucide-react";
-import { CircleAlert, CircleCheck, Info, TriangleAlert } from "lucide-react";
-import { Icon } from "@freemail/ui/components/ui/icon";
+import { CheckCircle, Info, Warning, WarningCircle } from "@phosphor-icons/react";
+import { Icon, type IconGlyph } from "@freemail/ui/components/ui/icon";
 import { cn } from "@freemail/ui/lib/utils";
 
 /** 状态提示（警告 / 失败 / 成功 / 信息）：底色 + 描边 + 前景收成一组主题令牌 */
@@ -22,17 +21,17 @@ export type InlineNoteProps = {
   className?: string;
 };
 
-const TONE_META: Record<InlineNoteTone, { icon: LucideIcon; box: string }> = {
+const TONE_META: Record<InlineNoteTone, { icon: IconGlyph; box: string }> = {
   warning: {
-    icon: TriangleAlert,
+    icon: Warning,
     box: "border-warning-note-border bg-warning-note-bg text-warning-note-fg",
   },
   danger: {
-    icon: CircleAlert,
+    icon: WarningCircle,
     box: "border-danger-note-border bg-danger-note-bg text-danger-note-fg",
   },
   success: {
-    icon: CircleCheck,
+    icon: CheckCircle,
     box: "border-success-note-border bg-success-note-bg text-success-note-fg",
   },
   info: {

@@ -1,8 +1,8 @@
 import * as React from "react";
-import { Code, House, LogOut, Mail, Package, Users, type LucideIcon } from "lucide-react";
+import { EnvelopeSimple as Mail, GithubLogo, House, Package, SignOut as LogOut, Users } from "@phosphor-icons/react";
 import { BRAND_NAME, REPO_URL } from "@freemail/ui/brand";
 import { Badge, type BadgeProps } from "@freemail/ui/components/ui/badge";
-import { Icon } from "@freemail/ui/components/ui/icon";
+import { Icon, type IconGlyph } from "@freemail/ui/components/ui/icon";
 import { IconButton } from "@freemail/ui/components/ui/icon-button";
 import { InlineNote } from "@freemail/ui/components/ui/inline-note";
 import { cn } from "@freemail/ui/lib/utils";
@@ -12,7 +12,7 @@ import { ThemeToggle } from "./theme-toggle";
 
 export type NavKey = "home" | "mailboxes" | "admin" | "mailbox";
 
-type NavItem = { key: NavKey; label: string; to: string; icon: LucideIcon };
+type NavItem = { key: NavKey; label: string; to: string; icon: IconGlyph };
 
 export function isPrivileged(session: Session | null): boolean {
   return Boolean(session && (session.strictAdmin === true || session.role === "guest"));
@@ -107,7 +107,7 @@ export function PageShell({ session, active, onLogout, children }: PageShellProp
             </Badge>
             <IconButton label="GitHub 开源仓库" variant="ghost" compact asChild>
               <a href={REPO_URL} target="_blank" rel="noopener noreferrer">
-                <Icon icon={Code} />
+                <Icon icon={GithubLogo} />
               </a>
             </IconButton>
             <ThemeToggle />
@@ -130,7 +130,7 @@ export function PageShell({ session, active, onLogout, children }: PageShellProp
             当前为演示模式（模拟数据，仅用于展示界面），所有操作不会保存。
           </InlineNote>
         ) : null}
-        <div className="animate-page-in">{children}</div>
+        <div className="anim-layer animate-page-in">{children}</div>
       </main>
 
       <footer className="border-t border-card-border py-4 text-center text-2xs text-fg-35 md:pb-4">

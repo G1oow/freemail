@@ -1,14 +1,14 @@
 import * as React from "react";
 import {
+  ArrowsClockwise as RefreshCw,
   Clock,
   Copy,
-  Inbox,
-  Lock,
-  Mail,
-  RefreshCw,
-  Search,
+  EnvelopeSimple as Mail,
+  LockSimple as Lock,
+  MagnifyingGlass as Search,
+  Tray as Inbox,
   X,
-} from "lucide-react";
+} from "@phosphor-icons/react";
 import { Badge } from "@freemail/ui/components/ui/badge";
 import { Button } from "@freemail/ui/components/ui/button";
 import { Card } from "@freemail/ui/components/ui/card";

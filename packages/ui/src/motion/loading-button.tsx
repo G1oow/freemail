@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { LoaderCircle } from "lucide-react";
+import { SpinnerGap } from "@phosphor-icons/react";
 import { Button, type ButtonProps } from "@freemail/ui/components/ui/button";
 import { Icon } from "@freemail/ui/components/ui/icon";
 import { cn } from "@freemail/ui/lib/utils";
@@ -23,7 +23,7 @@ const LoadingButton = React.forwardRef<HTMLButtonElement, LoadingButtonProps>(
     >
       {loading ? (
         <>
-          <Icon icon={LoaderCircle} className="animate-spin" />
+          <Icon icon={SpinnerGap} className="animate-spin" />
           {loadingLabel ?? children}
         </>
       ) : (

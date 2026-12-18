@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import * as ToastPrimitives from "@radix-ui/react-toast";
-import { CircleAlert, CircleCheck, Info, TriangleAlert, X } from "lucide-react";
+import { CheckCircle, Info, Warning, WarningCircle, X } from "@phosphor-icons/react";
 import { Icon } from "@freemail/ui/components/ui/icon";
 import { zeroRightClassName } from "react-remove-scroll-bar";
 import { cn } from "@freemail/ui/lib/utils";
@@ -36,7 +36,7 @@ const Toast = React.forwardRef<
   <ToastPrimitives.Root
     ref={ref}
     className={cn(
-      "toast-swipe group pointer-events-auto relative flex w-full items-start gap-3 overflow-hidden rounded-xl border border-card-border bg-surface p-3.5 shadow-(--popover-shadow) transition-colors sm:p-4",
+      "anim-layer toast-swipe group pointer-events-auto relative flex w-full items-start gap-3 overflow-hidden rounded-xl border border-card-border bg-surface p-3.5 shadow-(--popover-shadow) transition-colors sm:p-4",
       "data-[state=open]:animate-toast-in data-[state=closed]:animate-toast-out data-[swipe=end]:animate-toast-out",
       "after:pointer-events-none after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:origin-left after:animate-toast-progress after:bg-current after:opacity-30 after:content-[''] group-hover:after:[animation-play-state:paused]",
       variant === "info" && "border-info-note-border",
@@ -113,13 +113,13 @@ function genId() {
 function getToastIcon(variant: ToastVariant) {
   switch (variant) {
     case "success":
-      return <Icon icon={CircleCheck} size="md" className="text-success-note-fg" />;
+      return <Icon icon={CheckCircle} size="md" className="text-success-note-fg" />;
     case "warning":
-      return <Icon icon={TriangleAlert} size="md" className="text-warning-note-fg" />;
+      return <Icon icon={Warning} size="md" className="text-warning-note-fg" />;
     case "info":
       return <Icon icon={Info} size="md" className="text-info-note-fg" />;
     case "destructive":
-      return <Icon icon={CircleAlert} size="md" className="text-danger-note-fg" />;
+      return <Icon icon={WarningCircle} size="md" className="text-danger-note-fg" />;
     default:
       return null;
   }

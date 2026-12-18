@@ -1,5 +1,11 @@
 import * as React from "react";
-import { CircleCheck, CircleX, Eraser, Forward, Star } from "lucide-react";
+import {
+  CheckCircle as CircleCheck,
+  Eraser,
+  ShareFat as Forward,
+  Star,
+  XCircle as CircleX,
+} from "@phosphor-icons/react";
 import { Button } from "@freemail/ui/components/ui/button";
 import {
   Dialog,
@@ -10,7 +16,7 @@ import {
   DialogTitle,
 } from "@freemail/ui/components/ui/dialog";
 import { FormField } from "@freemail/ui/components/ui/form-field";
-import { Icon, type LucideIcon } from "@freemail/ui/components/ui/icon";
+import { Icon, type IconGlyph } from "@freemail/ui/components/ui/icon";
 import { InlineNote } from "@freemail/ui/components/ui/inline-note";
 import { Input } from "@freemail/ui/components/ui/input";
 import { Textarea } from "@freemail/ui/components/ui/textarea";
@@ -25,7 +31,7 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const BATCH_META: Record<
   BatchAction,
-  { title: string; description: string; confirmText: string; icon: LucideIcon }
+  { title: string; description: string; confirmText: string; icon: IconGlyph }
 > = {
   allow: {
     title: "批量放行登录",

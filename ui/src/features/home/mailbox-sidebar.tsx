@@ -1,4 +1,12 @@
-import { Inbox, PanelLeftClose, PanelLeftOpen, Pin, RefreshCw, Search, Trash2 } from "lucide-react";
+import {
+  ArrowsClockwise as RefreshCw,
+  CaretDoubleRight as PanelLeftOpen,
+  MagnifyingGlass as Search,
+  PushPin as Pin,
+  SidebarSimple as PanelLeftClose,
+  Trash as Trash2,
+  Tray as Inbox,
+} from "@phosphor-icons/react";
 import { Button } from "@freemail/ui/components/ui/button";
 import { Card } from "@freemail/ui/components/ui/card";
 import { EmptyState } from "@freemail/ui/components/ui/empty-state";
@@ -52,14 +60,23 @@ export function MailboxSidebar({
 
   if (collapsed) {
     return (
-      <Card className="flex items-center justify-between gap-2 p-2 lg:flex-col lg:justify-start lg:self-start">
-        <IconButton label="展开历史邮箱" variant="ghost" compact onClick={onToggleCollapsed}>
-          <Icon icon={PanelLeftOpen} />
-        </IconButton>
-        <span className="text-xs text-fg-45 lg:hidden">
-          历史邮箱 · {total} 个{quotaText ? `（${quotaText}）` : ""}
-        </span>
-      </Card>
+      <>
+        {/* 桌面端：48px 竖向细轨，只保留展开按钮。收起态不再套 Card（Card 自带的 sm:p-6 会把 44px 栏撑成一块肥大的空白卡） */}
+        <div className="hidden self-start rounded-2xl border border-card-border bg-surface p-1.5 shadow-(--surface-shadow) transition-[border-color] duration-200 hover:border-card-border-hover lg:sticky lg:top-20 lg:flex lg:flex-col lg:items-center">
+          <IconButton label="展开历史邮箱" variant="ghost" compact onClick={onToggleCollapsed}>
+            <Icon icon={PanelLeftOpen} />
+          </IconButton>
+        </div>
+        {/* 移动端：单行紧凑条 */}
+        <div className="flex items-center gap-2 rounded-2xl border border-card-border bg-surface p-1.5 shadow-(--surface-shadow) lg:hidden">
+          <IconButton label="展开历史邮箱" variant="ghost" compact onClick={onToggleCollapsed}>
+            <Icon icon={PanelLeftOpen} />
+          </IconButton>
+          <span className="min-w-0 flex-1 truncate text-xs text-fg-45">
+            历史邮箱 · {total} 个{quotaText ? `（${quotaText}）` : ""}
+          </span>
+        </div>
+      </>
     );
   }
 

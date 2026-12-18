@@ -1,5 +1,5 @@
 import * as React from "react";
-import { Moon, Sun } from "lucide-react";
+import { Moon, Sun } from "@phosphor-icons/react";
 import { Icon } from "@freemail/ui/components/ui/icon";
 import { IconButton } from "@freemail/ui/components/ui/icon-button";
 import { applyTheme, getCurrentTheme, persistTheme, type ThemeName } from "@freemail/ui/theme/theme";

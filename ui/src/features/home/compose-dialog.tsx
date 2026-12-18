@@ -1,5 +1,5 @@
 import * as React from "react";
-import { Send } from "lucide-react";
+import { PaperPlaneTilt as Send } from "@phosphor-icons/react";
 import { Button } from "@freemail/ui/components/ui/button";
 import {
   Dialog,

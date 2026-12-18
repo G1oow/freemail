@@ -9,7 +9,7 @@
   },
   "dependencies": {
     "@freemail/ui": "*",
-    "lucide-react": "^1.94.0",
+    "@phosphor-icons/react": "^2.1.10",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
