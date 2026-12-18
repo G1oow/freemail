@@ -9,7 +9,7 @@
  */
 
 const { extractVerificationCode } = await import(new URL('../../src/email/parser.js', import.meta.url).href);
-const { extractCode } = await import(new URL('../../public/js/modules/app/ui-helpers.js', import.meta.url).href);
+const { extractCode } = await import(new URL('../../ui/src/lib/code.ts', import.meta.url).href);
 
 const FRONTEND_CASES = [
   // 误报：邮箱地址 / URL 里的数字串

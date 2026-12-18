@@ -11,11 +11,14 @@ database_name = "mail_free_db" #你的d1数据库名称
 database_id = "7aaf8a4d-33cb-4bd2-89b0-fd84a53a0952" # 你的database_id
 
 
-# 静态资源目录（Workers + Assets）
+# 静态资源目录（Workers + Assets）：前端 SPA 的构建产物（源码在 ui/，npm run build 输出到 public/）
 [assets]
 directory = "public"
 # 显式指定绑定名，确保在 Worker 中通过 env.ASSETS 可用
 binding = "ASSETS"
+# 页面级鉴权（/、/login、/mailbox、/mailboxes、/admin 的跳转）由 Worker 处理：
+# 让 "/" 优先走 Worker，避免被 Assets 层按 index.html 直接返回而绕过邮箱用户跳转
+run_worker_first = ["/"]
 
 
 # R2 存储桶绑定（用于保存完整 EML 内容）

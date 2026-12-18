@@ -68,7 +68,8 @@ dist
 
 # Gatsby files
 .cache/
-# public - 注释掉，因为我们需要 public 目录用于静态资源
+# 前端构建产物（源码在 ui/ 与 packages/ui/，npm run build 输出到 public/）
+/public/
 
 # Storybook build outputs
 .out

@@ -71,6 +71,8 @@
 npm install
 ```
 
+> 前端是构建期产出的单页应用（源码在 `ui/` 与 `packages/ui/`，`npm install` 的 `prepare` 会执行 `npm run build`，产物输出到 `public/`）。改动前端代码后请重新执行 `npm run build`。
+
 2. **配置本地变量**
 
 按需修改 `wrangler.toml` 中的 `[vars]`、D1 和 R2 绑定。至少建议设置：
@@ -93,8 +95,11 @@ npx wrangler d1 execute maill_free_db --local --file=./d1-init.sql
 4. **启动本地开发服务**
 
 ```bash
+npm run build   # 构建前端（产物在 public/）
 npx wrangler dev
 ```
+
+前端热更新开发：先 `npx wrangler dev --port 8787` 起后端，再 `npm run dev` 起 Vite 开发服务器（默认 http://localhost:5173，`/api` 代理到 8787）。
 
 启动后访问 Wrangler 输出的本地地址即可。默认管理员账号为 `admin`，密码使用 `ADMIN_PASSWORD`。
 

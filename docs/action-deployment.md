@@ -53,7 +53,7 @@
 
 当 `Secrets` 和 `Variables` 全部配制就位，您就可以让系统自动运行部署了：
 
-1. **基于推送的自动化**: 从现在起，当您将任何更新代码（指代 `src/`、`public/` 内容或修改了 `wrangler.toml` 文件的提交）合入 `main` 分支时，都会自动开启部署流水线。
+1. **基于推送的自动化**: 从现在起，当您将任何更新代码（指代 `src/`、`ui/`、`packages/` 内容或修改了 `wrangler.toml` / `package.json` 的提交，前端在 CI 中由 `npm run build` 构建到 `public/`）合入 `main` 分支时，都会自动开启部署流水线。
 2. **手动开启强制部署**: 点击仓库上部的 `Actions` 选项卡，在左边流工作栏选中 `🚀 Deploy freemail to Cloudflare Workers`，之后点击右侧的 **Run workflow** 按钮启动部署流水线。
 
 等待片刻，如果是看到 `✅ Deployment completed successfully!`，则说明部署已经圆满成功，并且构建过程底部还会输出您最终可以直接访问的网页端 Worker URL 连接！

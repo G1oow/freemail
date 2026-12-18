@@ -72,6 +72,8 @@ Local development is suitable for debugging the frontend, admin API, and sending
 npm install
 ```
 
+> The frontend is a build-time SPA (sources in `ui/` and `packages/ui/`). `npm install` runs `npm run build` via `prepare` and outputs to `public/`; re-run `npm run build` after changing frontend code.
+
 2. **Configure Local Variables**
 
 Modify `[vars]`, D1, and R2 bindings in `wrangler.toml` as needed. At minimum, set:
@@ -94,8 +96,11 @@ If you changed `database_name` in `wrangler.toml`, replace `maill_free_db` with 
 4. **Start Local Development Server**
 
 ```bash
+npm run build   # build the frontend into public/
 npx wrangler dev
 ```
+
+Frontend hot-reload dev: start `npx wrangler dev --port 8787` for the API, then `npm run dev` for the Vite dev server (http://localhost:5173, `/api` proxied to 8787).
 
 After starting, access the local URL output by Wrangler. Default admin account is `admin`, password is `ADMIN_PASSWORD`.
 

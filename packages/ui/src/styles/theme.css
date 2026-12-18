@@ -1,0 +1,287 @@
+/*
+ * Freemail 主题令牌：跨深浅主题变化的颜色统一在这里定义。
+ * 组件只使用由 @theme inline 生成的语义工具类（bg-surface / text-fg / text-fg-60 / border-ink/10 ...）。
+ * 新增颜色时深浅两套必须一起加；任何 data-theme="dark" 的子树都会恢复深色值。
+ */
+@layer base {
+  :root,
+  [data-theme="dark"] {
+    /* 页面与表面 */
+    --page: #0a0a0a;
+    --page-alt: #0a0a0f;
+    --foreground: #ededed;
+    --page-glow: radial-gradient(ellipse at top, rgba(99, 102, 241, 0.15) 0%, transparent 50%);
+    --page-pattern: none;
+    --glow-primary: color-mix(in oklab, var(--color-primary-500) 15%, transparent);
+    --glow-indigo: color-mix(in oklab, var(--color-indigo-500) 10%, transparent);
+    --surface: #141414;
+    --surface-subtle: #151515;
+    --surface-raised: #1a1a1a;
+    --surface-popover: color-mix(in oklab, #1a1a1a 95%, transparent);
+    --card-border: color-mix(in oklab, #fff 12%, transparent);
+    --card-border-hover: color-mix(in oklab, #fff 20%, transparent);
+    --card-highlight: inset 0 1px 0 color-mix(in oklab, #fff 7%, transparent);
+    --surface-shadow: var(--card-highlight),
+      0 1px 2px color-mix(in oklab, #000 45%, transparent),
+      0 12px 32px -12px color-mix(in oklab, #000 65%, transparent);
+    --popover-shadow: 0 25px 50px -12px color-mix(in oklab, #000 40%, transparent);
+    --header-bg: #000000;
+    --overlay: color-mix(in oklab, #000 70%, transparent);
+    --focus-ring: color-mix(in oklab, var(--color-indigo-500) 50%, transparent);
+    --date-input-scheme: dark;
+
+    /* 状态提示（InlineNote / Badge / Toast） */
+    --warning-note-fg: color-mix(in oklab, var(--color-amber-200) 90%, transparent);
+    --warning-note-bg: color-mix(in oklab, var(--color-amber-500) 12%, transparent);
+    --warning-note-border: color-mix(in oklab, var(--color-amber-500) 32%, transparent);
+    --danger-note-fg: color-mix(in oklab, var(--color-red-200) 88%, transparent);
+    --danger-note-bg: color-mix(in oklab, var(--color-red-500) 12%, transparent);
+    --danger-note-border: color-mix(in oklab, var(--color-red-500) 32%, transparent);
+    --success-note-fg: color-mix(in oklab, var(--color-green-200) 90%, transparent);
+    --success-note-bg: color-mix(in oklab, var(--color-green-500) 12%, transparent);
+    --success-note-border: color-mix(in oklab, var(--color-green-500) 32%, transparent);
+    --info-note-fg: color-mix(in oklab, var(--color-sky-200) 90%, transparent);
+    --info-note-bg: color-mix(in oklab, var(--color-sky-500) 12%, transparent);
+    --info-note-border: color-mix(in oklab, var(--color-sky-500) 32%, transparent);
+
+    /* 前景 ink：ink 用于半透明填充/描边，shade 用于反色实体 */
+    --ink: #fff;
+    --shade: #000;
+    --fg: #fff;
+    --fg-80: color-mix(in oklab, #fff 80%, transparent);
+    --fg-70: color-mix(in oklab, #fff 70%, transparent);
+    --fg-60: color-mix(in oklab, #fff 60%, transparent);
+    --fg-45: color-mix(in oklab, #fff 45%, transparent);
+    --fg-35: color-mix(in oklab, #fff 35%, transparent);
+    --border-default: rgba(255, 255, 255, 0.1);
+    --selection-bg: color-mix(in oklab, var(--color-indigo-500) 30%, transparent);
+    --scrollbar-track: #0a0a0a;
+    --scrollbar-thumb: #262626;
+    --scrollbar-thumb-hover: #737373;
+
+    /* 组件令牌 */
+    --btn-primary-bg: color-mix(in oklab, var(--color-primary-500) 20%, transparent);
+    --btn-primary-bg-hover: color-mix(in oklab, var(--color-primary-500) 30%, transparent);
+    --btn-primary-bg-active: color-mix(in oklab, var(--color-primary-500) 40%, transparent);
+    --btn-primary-border: color-mix(in oklab, var(--color-primary-500) 50%, transparent);
+    --btn-primary-border-hover: color-mix(in oklab, var(--color-primary-400) 70%, transparent);
+    --btn-primary-fg: #fff;
+    --btn-primary-shadow: 0 10px 15px -3px color-mix(in oklab, var(--color-primary-500) 10%, transparent),
+      0 4px 6px -4px color-mix(in oklab, var(--color-primary-500) 10%, transparent);
+    --btn-primary-shadow-hover: 0 10px 15px -3px color-mix(in oklab, var(--color-primary-500) 20%, transparent),
+      0 4px 6px -4px color-mix(in oklab, var(--color-primary-500) 20%, transparent);
+    --btn-danger-bg: color-mix(in oklab, var(--color-red-500) 20%, transparent);
+    --btn-danger-bg-hover: color-mix(in oklab, var(--color-red-500) 30%, transparent);
+    --btn-danger-bg-active: color-mix(in oklab, var(--color-red-500) 40%, transparent);
+    --btn-danger-border: color-mix(in oklab, var(--color-red-500) 50%, transparent);
+    --btn-danger-border-hover: color-mix(in oklab, var(--color-red-400) 70%, transparent);
+    --btn-danger-fg: #fff;
+    --btn-danger-shadow: 0 10px 15px -3px color-mix(in oklab, var(--color-red-500) 10%, transparent),
+      0 4px 6px -4px color-mix(in oklab, var(--color-red-500) 10%, transparent);
+    --btn-danger-shadow-hover: 0 10px 15px -3px color-mix(in oklab, var(--color-red-500) 20%, transparent),
+      0 4px 6px -4px color-mix(in oklab, var(--color-red-500) 20%, transparent);
+    --btn-outline-bg: color-mix(in oklab, #fff 5%, transparent);
+    --btn-outline-bg-hover: color-mix(in oklab, #fff 10%, transparent);
+    --btn-outline-bg-active: color-mix(in oklab, #fff 15%, transparent);
+    --btn-outline-border: color-mix(in oklab, #fff 15%, transparent);
+    --btn-outline-fg: color-mix(in oklab, #fff 70%, transparent);
+    --btn-outline-fg-hover: #fff;
+    --btn-outline-shadow: 0 0 #0000;
+    --field-bg: color-mix(in oklab, #fff 5%, transparent);
+    --field-border: color-mix(in oklab, #fff 10%, transparent);
+    --selected-bg: color-mix(in oklab, var(--color-primary-500) 20%, transparent);
+    --selected-border: color-mix(in oklab, var(--color-primary-500) 50%, transparent);
+    --selected-fg: #fff;
+    --seg-track-bg: color-mix(in oklab, #fff 4%, transparent);
+    --seg-track-border: color-mix(in oklab, #fff 10%, transparent);
+    --seg-active-bg: color-mix(in oklab, var(--color-primary-500) 42%, var(--surface-raised));
+    --seg-active-border: color-mix(in oklab, var(--color-primary-500) 55%, transparent);
+    --seg-active-fg: #fff;
+    --switch-on-bg: color-mix(in oklab, var(--color-primary-500) 60%, transparent);
+    --switch-on-border: color-mix(in oklab, var(--color-primary-500) 50%, transparent);
+    --switch-off-bg: color-mix(in oklab, #fff 20%, transparent);
+    --switch-off-border: color-mix(in oklab, #fff 20%, transparent);
+    --brand-mark-from: var(--color-primary-500);
+    --brand-mark-to: var(--color-indigo-600);
+  }
+
+  [data-theme="light"] {
+    --page: #f4f6fb;
+    --page-alt: #eef2f8;
+    --foreground: #0f172a;
+    --page-glow: radial-gradient(ellipse at top, rgba(99, 102, 241, 0.1) 0%, transparent 55%);
+    --page-pattern: radial-gradient(rgba(15, 23, 42, 0.09) 1px, transparent 1px);
+    --glow-primary: color-mix(in oklab, var(--color-primary-500) 10%, transparent);
+    --glow-indigo: color-mix(in oklab, var(--color-indigo-500) 6%, transparent);
+    --surface: #ffffff;
+    --surface-subtle: #f8fafc;
+    --surface-raised: #ffffff;
+    --surface-popover: rgba(255, 255, 255, 0.98);
+    --card-border: rgba(15, 23, 42, 0.1);
+    --card-border-hover: rgba(15, 23, 42, 0.18);
+    --card-highlight: inset 0 1px 0 #ffffff;
+    --surface-shadow: var(--card-highlight), 0 1px 2px rgba(15, 23, 42, 0.06),
+      0 12px 32px -16px rgba(15, 23, 42, 0.18);
+    --popover-shadow: 0 24px 48px -12px rgba(15, 23, 42, 0.22);
+    --header-bg: #eef2f8;
+    --overlay: color-mix(in oklab, #0f172a 45%, transparent);
+    --focus-ring: color-mix(in oklab, var(--color-indigo-500) 55%, transparent);
+    --date-input-scheme: light;
+
+    --warning-note-fg: #92400e;
+    --warning-note-bg: #fffbeb;
+    --warning-note-border: #fcd34d;
+    --danger-note-fg: #b91c1c;
+    --danger-note-bg: #fef2f2;
+    --danger-note-border: #fca5a5;
+    --success-note-fg: #15803d;
+    --success-note-bg: #f0fdf4;
+    --success-note-border: #86efac;
+    --info-note-fg: #0369a1;
+    --info-note-bg: #f0f9ff;
+    --info-note-border: #7dd3fc;
+
+    --ink: #0f172a;
+    --shade: #ffffff;
+    --fg: #0f172a;
+    --fg-80: color-mix(in oklab, #0f172a 85%, transparent);
+    --fg-70: color-mix(in oklab, #0f172a 74%, transparent);
+    --fg-60: color-mix(in oklab, #0f172a 64%, transparent);
+    --fg-45: color-mix(in oklab, #0f172a 52%, transparent);
+    --fg-35: color-mix(in oklab, #0f172a 40%, transparent);
+    --border-default: rgba(15, 23, 42, 0.1);
+    --selection-bg: color-mix(in oklab, var(--color-indigo-500) 18%, transparent);
+    --scrollbar-track: #eef2f8;
+    --scrollbar-thumb: #cbd5e1;
+    --scrollbar-thumb-hover: #94a3b8;
+
+    --btn-primary-bg: #4f46e5;
+    --btn-primary-bg-hover: #4338ca;
+    --btn-primary-bg-active: #3730a3;
+    --btn-primary-border: #4338ca;
+    --btn-primary-border-hover: #3730a3;
+    --btn-primary-fg: #ffffff;
+    --btn-primary-shadow: 0 10px 15px -3px rgba(79, 70, 229, 0.22), 0 4px 6px -4px rgba(79, 70, 229, 0.22);
+    --btn-primary-shadow-hover: 0 10px 15px -3px rgba(79, 70, 229, 0.3), 0 4px 6px -4px rgba(79, 70, 229, 0.3);
+    --btn-danger-bg: #dc2626;
+    --btn-danger-bg-hover: #b91c1c;
+    --btn-danger-bg-active: #991b1b;
+    --btn-danger-border: #b91c1c;
+    --btn-danger-border-hover: #991b1b;
+    --btn-danger-fg: #ffffff;
+    --btn-danger-shadow: 0 10px 15px -3px rgba(220, 38, 38, 0.18), 0 4px 6px -4px rgba(220, 38, 38, 0.18);
+    --btn-danger-shadow-hover: 0 10px 15px -3px rgba(220, 38, 38, 0.26), 0 4px 6px -4px rgba(220, 38, 38, 0.26);
+    --btn-outline-bg: #ffffff;
+    --btn-outline-bg-hover: #f1f5f9;
+    --btn-outline-bg-active: #e2e8f0;
+    --btn-outline-border: rgba(15, 23, 42, 0.15);
+    --btn-outline-fg: #334155;
+    --btn-outline-fg-hover: #0f172a;
+    --btn-outline-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+    --field-bg: #ffffff;
+    --field-border: rgba(15, 23, 42, 0.16);
+    --selected-bg: color-mix(in oklab, var(--color-primary-500) 12%, transparent);
+    --selected-border: color-mix(in oklab, var(--color-primary-500) 45%, transparent);
+    --selected-fg: #0f172a;
+    --seg-track-bg: rgba(15, 23, 42, 0.05);
+    --seg-track-border: rgba(15, 23, 42, 0.08);
+    --seg-active-bg: #ffffff;
+    --seg-active-border: rgba(15, 23, 42, 0.12);
+    --seg-active-fg: #0f172a;
+    --switch-on-bg: #4f46e5;
+    --switch-on-border: #4338ca;
+    --switch-off-bg: #cbd5e1;
+    --switch-off-border: #94a3b8;
+    --brand-mark-from: var(--color-primary-500);
+    --brand-mark-to: var(--color-indigo-600);
+  }
+
+  /* 主题切换图标：两个都渲染，CSS 只显示匹配当前主题的那个 */
+  [data-theme="light"] .theme-when-dark,
+  [data-theme="dark"] .theme-when-light {
+    display: none;
+  }
+}
+
+/* 品牌色阶 + 字号刻度，注册后对应工具类才存在 */
+@theme {
+  --text-2xs: 0.6875rem;
+  --text-2xs--line-height: 1rem;
+  --color-primary: #6366f1;
+  --color-primary-50: #eef2ff;
+  --color-primary-100: #e0e7ff;
+  --color-primary-200: #c7d2fe;
+  --color-primary-300: #a5b4fc;
+  --color-primary-400: #818cf8;
+  --color-primary-500: #6366f1;
+  --color-primary-600: #4f46e5;
+  --color-primary-700: #4338ca;
+  --color-primary-800: #3730a3;
+  --color-primary-900: #312e81;
+}
+
+@theme inline {
+  --color-page: var(--page);
+  --color-page-alt: var(--page-alt);
+  --color-surface: var(--surface);
+  --color-surface-subtle: var(--surface-subtle);
+  --color-surface-raised: var(--surface-raised);
+  --color-surface-popover: var(--surface-popover);
+  --color-card-border: var(--card-border);
+  --color-card-border-hover: var(--card-border-hover);
+  --color-header: var(--header-bg);
+  --color-overlay: var(--overlay);
+  --color-focus-ring: var(--focus-ring);
+  --color-warning-note-fg: var(--warning-note-fg);
+  --color-warning-note-bg: var(--warning-note-bg);
+  --color-warning-note-border: var(--warning-note-border);
+  --color-danger-note-fg: var(--danger-note-fg);
+  --color-danger-note-bg: var(--danger-note-bg);
+  --color-danger-note-border: var(--danger-note-border);
+  --color-success-note-fg: var(--success-note-fg);
+  --color-success-note-bg: var(--success-note-bg);
+  --color-success-note-border: var(--success-note-border);
+  --color-info-note-fg: var(--info-note-fg);
+  --color-info-note-bg: var(--info-note-bg);
+  --color-info-note-border: var(--info-note-border);
+  --color-ink: var(--ink);
+  --color-shade: var(--shade);
+  --color-fg: var(--fg);
+  --color-fg-80: var(--fg-80);
+  --color-fg-70: var(--fg-70);
+  --color-fg-60: var(--fg-60);
+  --color-fg-45: var(--fg-45);
+  --color-fg-35: var(--fg-35);
+  --color-btn-primary: var(--btn-primary-bg);
+  --color-btn-primary-hover: var(--btn-primary-bg-hover);
+  --color-btn-primary-active: var(--btn-primary-bg-active);
+  --color-btn-primary-border: var(--btn-primary-border);
+  --color-btn-primary-border-hover: var(--btn-primary-border-hover);
+  --color-btn-primary-fg: var(--btn-primary-fg);
+  --color-btn-danger: var(--btn-danger-bg);
+  --color-btn-danger-hover: var(--btn-danger-bg-hover);
+  --color-btn-danger-active: var(--btn-danger-bg-active);
+  --color-btn-danger-border: var(--btn-danger-border);
+  --color-btn-danger-border-hover: var(--btn-danger-border-hover);
+  --color-btn-danger-fg: var(--btn-danger-fg);
+  --color-btn-outline: var(--btn-outline-bg);
+  --color-btn-outline-hover: var(--btn-outline-bg-hover);
+  --color-btn-outline-active: var(--btn-outline-bg-active);
+  --color-btn-outline-border: var(--btn-outline-border);
+  --color-btn-outline-fg: var(--btn-outline-fg);
+  --color-btn-outline-fg-hover: var(--btn-outline-fg-hover);
+  --color-field: var(--field-bg);
+  --color-field-border: var(--field-border);
+  --color-selected: var(--selected-bg);
+  --color-selected-border: var(--selected-border);
+  --color-selected-fg: var(--selected-fg);
+  --color-seg-track: var(--seg-track-bg);
+  --color-seg-track-border: var(--seg-track-border);
+  --color-seg-active: var(--seg-active-bg);
+  --color-seg-active-border: var(--seg-active-border);
+  --color-seg-active-fg: var(--seg-active-fg);
+  --color-switch-on: var(--switch-on-bg);
+  --color-switch-on-border: var(--switch-on-border);
+  --color-switch-off: var(--switch-off-bg);
+  --color-switch-off-border: var(--switch-off-border);
+}
