@@ -36,7 +36,7 @@ const Toast = React.forwardRef<
   <ToastPrimitives.Root
     ref={ref}
     className={cn(
-      "anim-layer toast-swipe group pointer-events-auto relative flex w-full items-start gap-3 overflow-hidden rounded-xl border border-card-border bg-surface p-3.5 shadow-(--popover-shadow) transition-colors sm:p-4",
+      "toast-swipe group pointer-events-auto relative flex w-full items-start gap-3 overflow-hidden rounded-xl border border-card-border bg-surface p-3.5 shadow-(--popover-shadow) transition-colors sm:p-4",
       "data-[state=open]:animate-toast-in data-[state=closed]:animate-toast-out data-[swipe=end]:animate-toast-out",
       "after:pointer-events-none after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:origin-left after:animate-toast-progress after:bg-current after:opacity-30 after:content-[''] group-hover:after:[animation-play-state:paused]",
       variant === "info" && "border-info-note-border",

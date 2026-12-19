@@ -40,7 +40,7 @@ const DialogContent = React.forwardRef<
         ref={ref}
         className={cn(
           // 窄屏贴底抽屉形态；不透明的 surface 面板不再叠 backdrop-blur（看不出效果又拖慢开合）
-          "anim-layer pointer-events-auto relative grid max-h-[92dvh] w-full max-w-lg gap-4 overflow-y-auto rounded-t-2xl border border-ink/10 bg-surface p-4 pb-[max(1rem,env(safe-area-inset-bottom))] shadow-(--popover-shadow) custom-scrollbar stable-scrollbar sm:max-h-[85vh] sm:rounded-2xl sm:p-6 sm:pb-6",
+          "pointer-events-auto relative grid max-h-[92dvh] w-full max-w-lg gap-4 overflow-y-auto rounded-t-2xl border border-ink/10 bg-surface p-4 pb-[max(1rem,env(safe-area-inset-bottom))] shadow-(--popover-shadow) custom-scrollbar stable-scrollbar sm:max-h-[85vh] sm:rounded-2xl sm:p-6 sm:pb-6",
           "data-[state=open]:animate-modal-in data-[state=closed]:animate-modal-out",
           className
         )}
