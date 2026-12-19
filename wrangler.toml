@@ -20,6 +20,10 @@ binding = "ASSETS"
 # 让 "/" 优先走 Worker，避免被 Assets 层按 index.html 直接返回而绕过邮箱用户跳转
 run_worker_first = ["/"]
 
+# Cloudflare Workers Builds / wrangler deploy 前自动构建前端（输出到 public/）
+[build]
+command = "npm run build"
+
 
 # R2 存储桶绑定（用于保存完整 EML 内容）
 [[r2_buckets]]
