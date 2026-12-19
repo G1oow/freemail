@@ -129,7 +129,7 @@ export function PageShell({ session, active, onLogout, children }: PageShellProp
             当前为演示模式（模拟数据，仅用于展示界面），所有操作不会保存。
           </InlineNote>
         ) : null}
-        <div className="anim-layer animate-page-in">{children}</div>
+        <div className="animate-page-in">{children}</div>
       </main>
 
       <footer className="border-t border-card-border py-4 text-center text-2xs text-fg-35 md:pb-4">

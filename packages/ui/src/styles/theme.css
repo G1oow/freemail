@@ -201,7 +201,7 @@
 
 /* 品牌色阶 + 字号刻度，注册后对应工具类才存在 */
 @theme {
-  --text-2xs: 0.6875rem;
+  --text-2xs: 0.75rem;
   --text-2xs--line-height: 1rem;
   --color-primary: #6366f1;
   --color-primary-50: #eef2ff;

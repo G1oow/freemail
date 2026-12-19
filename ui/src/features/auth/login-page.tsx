@@ -78,7 +78,7 @@ export function LoginPage({ onLoggedIn }: LoginPageProps) {
         <ThemeToggle />
       </div>
 
-      <div className="w-full max-w-md animate-rise anim-layer">
+      <div className="w-full max-w-md animate-rise">
         <div className="mb-7 text-center">
           <BrandMark className="mx-auto mb-4 block size-12 drop-shadow-md" />
           <h1 className="text-2xl font-bold tracking-tight text-fg">登录到 {BRAND_NAME}</h1>
