@@ -18,7 +18,9 @@ import {
 import { Icon } from "@freemail/ui/components/ui/icon";
 import { InlineNote } from "@freemail/ui/components/ui/inline-note";
 import { Skeleton } from "@freemail/ui/components/ui/skeleton";
+import { getCurrentTheme, THEME_ATTRIBUTE, type ThemeName } from "@freemail/ui/theme/theme";
 import { extractCode } from "../lib/code";
+import { buildThemedEmailHtml } from "../lib/email-html";
 import { copyWithToast } from "../lib/feedback";
 import { formatTs, sentStatusMeta } from "../lib/format";
 import type { EmailDetail, SentDetail } from "../lib/types";
@@ -43,6 +45,20 @@ function MetaItem({ label, value }: { label: string; value: React.ReactNode }) {
   );
 }
 
+/** 跟随应用当前主题（data-theme 变化时同步），用于给邮件 iframe 注入对应样式 */
+function useCurrentTheme(): ThemeName {
+  const [theme, setTheme] = React.useState<ThemeName>(() => getCurrentTheme());
+  React.useEffect(() => {
+    const observer = new MutationObserver(() => setTheme(getCurrentTheme()));
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: [THEME_ATTRIBUTE],
+    });
+    return () => observer.disconnect();
+  }, []);
+  return theme;
+}
+
 /** 邮件详情弹窗：首页收件箱 / 发件箱与邮箱用户页共用 */
 export function EmailViewerDialog({
   open,
@@ -58,7 +74,12 @@ export function EmailViewerDialog({
     : "";
 
   const sentMeta = kind === "sent" && detail ? sentStatusMeta(detail.status) : null;
+  const theme = useCurrentTheme();
   const html = detail?.html_content ?? "";
+  const themedHtml = React.useMemo(
+    () => (html ? buildThemedEmailHtml(html, theme) : ""),
+    [html, theme]
+  );
   const plain = detail?.content || detail?.text_content || "";
 
   return (
@@ -94,7 +115,7 @@ export function EmailViewerDialog({
         {loading ? (
           <div className="grid gap-3">
             <Skeleton className="h-10 w-40" />
-            <Skeleton className="h-[42vh] min-h-[240px] w-full" />
+            <Skeleton className="h-[42vh] min-h-[15rem] w-full" />
           </div>
         ) : error ? (
           <InlineNote tone="danger" alert>
@@ -118,11 +139,12 @@ export function EmailViewerDialog({
               <iframe
                 title="邮件正文"
                 sandbox="allow-popups allow-popups-to-escape-sandbox"
-                srcDoc={html}
-                className="h-[52vh] min-h-[280px] w-full rounded-xl border border-ink/10 bg-white"
+                srcDoc={themedHtml}
+                style={{ colorScheme: theme }}
+                className="h-[52vh] min-h-[17.5rem] w-full rounded-xl border border-ink/10 bg-surface"
               />
             ) : (
-              <pre className="max-h-[52vh] min-h-[160px] overflow-auto whitespace-pre-wrap break-words rounded-xl border border-ink/10 bg-surface-subtle p-4 text-sm leading-relaxed text-fg-80 custom-scrollbar">
+              <pre className="max-h-[52vh] min-h-[10rem] overflow-auto whitespace-pre-wrap break-words rounded-xl border border-ink/10 bg-surface-subtle p-4 text-sm leading-relaxed text-fg-80 custom-scrollbar">
                 {plain || "（无正文）"}
               </pre>
             )}

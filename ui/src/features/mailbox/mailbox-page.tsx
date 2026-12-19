@@ -209,7 +209,7 @@ export function MailboxPage({ session, onLogout }: MailboxPageProps) {
                 onValueChange={(value) => setIntervalSeconds(Number(value))}
                 disabled={!autoRefresh}
               >
-                <SelectTrigger aria-label="刷新间隔" className="h-9 w-[92px] text-xs">
+                <SelectTrigger aria-label="刷新间隔" className="h-9 w-[5.75rem] text-xs">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -222,7 +222,7 @@ export function MailboxPage({ session, onLogout }: MailboxPageProps) {
           </div>
 
           <div className="mt-3 flex flex-wrap items-center gap-2">
-            <div className="relative min-w-[200px] flex-1">
+            <div className="relative min-w-[12.5rem] flex-1">
               <Icon
                 icon={Search}
                 size="md"
@@ -329,9 +329,10 @@ export function MailboxPage({ session, onLogout }: MailboxPageProps) {
                             event.stopPropagation();
                             void copyWithToast(code, `验证码 ${code} 已复制`);
                           }}
-                          className="shrink-0 rounded-full border border-primary-500/50 bg-primary-500/20 px-2 py-0.5 text-2xs font-semibold text-primary-200 transition-colors hover:bg-primary-500/30"
+                          className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg border border-selected-border bg-selected px-2.5 text-sm font-semibold text-selected-fg transition-colors hover:bg-primary-500/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
                         >
-                          {code}
+                          <span className="mono tracking-wide">{code}</span>
+                          <Icon icon={Copy} size="sm" className="opacity-70" />
                         </button>
                       ) : null}
                     </div>

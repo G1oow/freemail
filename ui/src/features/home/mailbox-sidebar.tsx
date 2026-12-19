@@ -170,18 +170,18 @@ export function MailboxSidebar({
                     variant="ghost"
                     compact
                     onClick={() => onPin(mailbox.address)}
-                    className={cn("h-7 w-7", mailbox.is_pinned && "text-primary-400")}
+                    className={cn(mailbox.is_pinned && "text-primary-400")}
                   >
-                    <Icon icon={Pin} size="sm" />
+                    <Icon icon={Pin} />
                   </IconButton>
                   <IconButton
                     label="删除邮箱"
                     variant="ghost"
                     compact
                     onClick={() => onDelete(mailbox.address)}
-                    className="h-7 w-7 text-fg-35 hover:text-danger-note-fg"
+                    className="border border-transparent bg-ink/5 text-fg-45 hover:border-danger-note-border hover:bg-danger-note-bg hover:text-danger-note-fg"
                   >
-                    <Icon icon={Trash2} size="sm" />
+                    <Icon icon={Trash2} />
                   </IconButton>
                 </div>
               </div>

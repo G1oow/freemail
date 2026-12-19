@@ -90,7 +90,7 @@ export function InboxCard({
               aria-pressed={view === itemView}
               onClick={() => onViewChange(itemView)}
               className={cn(
-                "inline-flex h-8 items-center gap-1.5 rounded-[10px] px-3 text-xs font-medium transition-colors duration-150",
+                "inline-flex h-8 items-center gap-1.5 rounded-[0.625rem] px-3 text-xs font-medium transition-colors duration-150",
                 view === itemView
                   ? "border border-seg-active-border bg-seg-active text-seg-active-fg shadow-sm"
                   : "border border-transparent text-fg-45 hover:text-fg-70"
@@ -193,38 +193,46 @@ export function InboxCard({
                   <span className="min-w-0 flex-1 break-words text-sm font-medium leading-snug text-fg">
                     {email.subject || "(无主题)"}
                   </span>
-                  <span className="flex shrink-0 items-center gap-0.5">
+                  <span className="flex shrink-0 items-center gap-1">
                     {status ? <Badge variant={status.tone}>{status.label}</Badge> : null}
-                    {code ? (
-                      <Badge variant="default" className="mono" title="验证码">
-                        {code}
-                      </Badge>
+                    {!isSent && code ? (
+                      <button
+                        type="button"
+                        title="点击复制验证码"
+                        onClick={(event) => {
+                          event.stopPropagation();
+                          onCopy(email);
+                        }}
+                        className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg border border-selected-border bg-selected px-2.5 text-sm font-semibold text-selected-fg transition-colors hover:bg-primary-500/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
+                      >
+                        <span className="mono tracking-wide">{code}</span>
+                        <Icon icon={Copy} size="sm" className="opacity-70" />
+                      </button>
                     ) : null}
-                    {!isSent ? (
+                    {!isSent && !code ? (
                       <IconButton
-                        label={code ? "复制验证码" : "复制邮件内容"}
+                        label="复制邮件内容"
                         variant="ghost"
                         compact
-                        className="h-7 w-7"
                         onClick={(event) => {
                           event.stopPropagation();
                           onCopy(email);
                         }}
                       >
-                        <Icon icon={Copy} size="sm" />
+                        <Icon icon={Copy} />
                       </IconButton>
                     ) : null}
                     <IconButton
                       label={isSent ? "删除发送记录" : "删除邮件"}
                       variant="ghost"
                       compact
-                      className="h-7 w-7 text-fg-35 hover:text-danger-note-fg"
+                      className="border border-transparent bg-ink/5 text-fg-45 hover:border-danger-note-border hover:bg-danger-note-bg hover:text-danger-note-fg [&_svg]:size-5"
                       onClick={(event) => {
                         event.stopPropagation();
                         onDelete(email, isSent ? "sent" : "inbox");
                       }}
                     >
-                      <Icon icon={Trash2} size="sm" />
+                      <Icon icon={Trash2} />
                     </IconButton>
                   </span>
                 </div>

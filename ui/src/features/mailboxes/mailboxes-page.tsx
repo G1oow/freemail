@@ -288,7 +288,7 @@ export function MailboxesPage() {
           compact
           label="删除邮箱"
           variant="ghost"
-          className="hover:text-danger-note-fg"
+          className="border border-transparent bg-ink/5 hover:border-danger-note-border hover:bg-danger-note-bg hover:text-danger-note-fg"
           onClick={() => void handleDelete(mailbox)}
         >
           <Icon icon={Trash2} />
@@ -322,7 +322,7 @@ export function MailboxesPage() {
         {mailbox.forward_to ? (
           <Badge variant="info" title={`转发到 ${mailbox.forward_to}`} className="max-w-full">
             <Icon icon={Forward} size="xs" />
-            <span className="max-w-[160px] truncate">{mailbox.forward_to}</span>
+            <span className="max-w-[10rem] truncate">{mailbox.forward_to}</span>
           </Badge>
         ) : null}
       </div>
@@ -354,7 +354,7 @@ export function MailboxesPage() {
           </div>
 
           {/* 搜索 + 筛选 */}
-          <div className="mt-4 grid gap-2 lg:grid-cols-[minmax(220px,1fr)_repeat(4,minmax(120px,160px))]">
+          <div className="mt-4 grid gap-2 lg:grid-cols-[minmax(13.75rem,1fr)_repeat(4,minmax(7.5rem,10rem))]">
             <div className="flex gap-2">
               <div className="relative min-w-0 flex-1">
                 <Icon
@@ -463,7 +463,6 @@ export function MailboxesPage() {
                 compact
                 aria-pressed={view === "grid"}
                 className={cn(
-                  "h-8 w-8",
                   view === "grid" && "border border-seg-active-border bg-seg-active text-seg-active-fg"
                 )}
                 onClick={() => switchView("grid")}
@@ -476,7 +475,6 @@ export function MailboxesPage() {
                 compact
                 aria-pressed={view === "list"}
                 className={cn(
-                  "h-8 w-8",
                   view === "list" && "border border-seg-active-border bg-seg-active text-seg-active-fg"
                 )}
                 onClick={() => switchView("list")}

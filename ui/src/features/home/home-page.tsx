@@ -565,8 +565,8 @@ export function HomePage({ session, mailboxParam }: HomePageProps) {
       <div
         className={
           sidebarCollapsed
-            ? "grid gap-4 lg:grid-cols-[48px_minmax(0,1fr)] lg:items-start"
-            : "grid gap-4 lg:grid-cols-[300px_minmax(0,1fr)] lg:items-start"
+            ? "grid gap-4 lg:grid-cols-[3rem_minmax(0,1fr)] lg:items-start"
+            : "grid gap-4 lg:grid-cols-[18.75rem_minmax(0,1fr)] lg:items-start"
         }
       >
         <MailboxSidebar

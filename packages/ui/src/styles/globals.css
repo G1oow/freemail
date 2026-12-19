@@ -29,6 +29,8 @@
   }
 
   html {
+    /* 全站 UI 以 110% 为基准整体缩放：Tailwind 的 rem 间距 / 字号随之放大 */
+    font-size: 110%;
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
     scrollbar-gutter: stable;

@@ -169,7 +169,7 @@ export function BatchDialog({ action, onClose, onDone }: BatchDialogProps) {
                 setText(event.target.value);
                 if (error) setError("");
               }}
-              className="mono min-h-[160px] text-sm"
+              className="mono min-h-[10rem] text-sm"
               placeholder={"user1@example.com\nuser2@example.com"}
             />
           </FormField>

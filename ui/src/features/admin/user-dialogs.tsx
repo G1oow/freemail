@@ -430,7 +430,7 @@ export function AssignDialog({ mode, onClose, onDone }: AssignDialogProps) {
                 setText(event.target.value);
                 if (error) setError("");
               }}
-              className="mono min-h-[120px] text-sm"
+              className="mono min-h-[7.5rem] text-sm"
               placeholder={"foo@example.com\nbar@example.com"}
             />
           </FormField>

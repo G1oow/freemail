@@ -101,7 +101,7 @@ export function PageShell({ session, active, onLogout, children }: PageShellProp
           ) : null}
 
           <div className="ml-auto flex items-center gap-0.5 sm:gap-1">
-            <Badge variant={badge.variant} className="hidden max-w-[240px] truncate sm:inline-flex" title={badge.label}>
+            <Badge variant={badge.variant} className="hidden max-w-[15rem] truncate sm:inline-flex" title={badge.label}>
               <span className="truncate">{badge.label}</span>
             </Badge>
             <IconButton label="GitHub 开源仓库" variant="ghost" compact asChild>

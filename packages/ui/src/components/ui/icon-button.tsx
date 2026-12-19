@@ -18,7 +18,7 @@ const IconButton = React.forwardRef<HTMLButtonElement, IconButtonProps>(
       type={type}
       aria-label={label}
       title={title ?? label}
-      className={cn(compact && "h-8 w-8 rounded-lg [&_svg]:size-3.5", className)}
+      className={cn(compact && "h-9 w-9 rounded-lg [&_svg]:size-4", className)}
       {...props}
     />
   )
