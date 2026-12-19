@@ -1,251 +1,289 @@
-# Freemail - 临时邮箱服务
+<div align="center">
 
-[![Deploy to Cloudflare Workers](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/idinging/freemail)
+<img src="ui/static/favicon.svg" alt="Freemail logo" width="72" height="72" />
 
-🇨🇳 中文 | 🌐 [English](README_en.md)
+# Freemail
 
-一个基于 Cloudflare Workers + D1 + R2 构建的前后端分离的**开源临时邮箱服务**，支持 RESTful API 调用，适配多渠道发件，支持邮件接收、发送、转发、用户管理等功能
+**基于 Cloudflare Workers 的临时邮箱服务**
 
-**当前版本：V5.3.3** - 修复验证码误判与分组验证码提取 · 修复邮箱被删除后访客端界面残留
+接收 · 发送 · 转发 · 多用户管理 · React 19 单页应用
 
-`本邮箱服务支持接收邮件时自动创建对应的邮箱，邮箱服务的转发目标邮箱地址需要在cloudflare Email Addresses中验证`
+[![Cloudflare Workers](https://img.shields.io/badge/Cloudflare-Workers-F38020?style=flat-square&logo=cloudflare&logoColor=white)](https://workers.cloudflare.com/)
+[![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=black)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Vite](https://img.shields.io/badge/Vite-8-646CFF?style=flat-square&logo=vite&logoColor=white)](https://vite.dev/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-v4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+[![GitHub](https://img.shields.io/badge/GitHub-G1oow%2Ffreemail-181717?style=flat-square&logo=github)](https://github.com/G1oow/freemail)
 
-📖 **[一键部署指南](docs/yijianbushu.md)** | 🤖 **[Github Action 部署指南](docs/action-deployment.md)** | 📬 **[Resend 发件配置](docs/resend.md)** | 🚀 **[SendFlare 发件配置](docs/sendflare.md)** | ☁️ **[Cyberpersons 发件配置](docs/cyberpersons.md)** | 📚 **[API 文档](docs/api.md)**
+[功能特性](#功能特性) · [技术栈](#技术栈) · [项目结构](#项目结构) · [快速开始](#快速开始) · [本地开发](#本地开发) · [配置说明](#配置说明) · [API 文档](docs/api.md) · [English](README_en.md)
 
-## 📸 项目展示
-### 体验地址： https://freemail.cq.de5.net
+</div>
 
-### 体验账号： guest
-### 体验密码： guest
-### 页面展示
+本项目基于 [idinging/freemail](https://github.com/idinging/freemail) 二次开发。前端已从原生多页 HTML/CSS/JavaScript 重构为 **React 19 + TypeScript + Vite + Tailwind CSS v4 + Radix UI** 单页应用，并抽离出 `packages/ui` 共享设计系统；后端继续使用 **Cloudflare Workers + Hono + D1 + R2**，`/api/*` 接口保持兼容。
 
-| 首页 | 所有邮箱 |
-|------|----------|
-| ![首页展示](./pic/light/shouye.png) | ![所有邮箱](./pic/light/suoyouyouxiang.png) |
+## 界面预览
 
-| 用户管理 | 单个邮箱登录 |
-|----------|----------|
-| ![用户管理](./pic/light/yonghuguanli.png) | ![单个邮箱登录](./pic/dange邮箱登录.png) |
+| 首页（浅色） | 首页（深色） |
+| --- | --- |
+| <img src="pic/readme/home-light.png" alt="首页浅色模式" width="100%" /> | <img src="pic/readme/home-dark.png" alt="首页深色模式" width="100%" /> |
 
-[浅色模式展示](docs/zhanshi-light.md) | [深色模式展示](docs/zhanshi-dark.md)
+| 所有邮箱 | 用户管理 |
+| --- | --- |
+| <img src="pic/readme/mailboxes-light.png" alt="所有邮箱" width="100%" /> | <img src="pic/readme/admin-light.png" alt="用户管理" width="100%" /> |
 
 ## 功能特性
 
-| 类别 | 特性 |
-|------|------|
-| 📧 **邮箱管理** | 随机生成临时邮箱 · 多域名支持 · 置顶/收藏 · 历史记录 · 邮箱搜索 |
-| 💌 **邮件功能** | 实时接收 · 自动刷新 · 验证码智能提取 · HTML/纯文本 · 邮件转发 |
-| ✉️ **发件支持** | 多渠道发件（Resend / SendFlare / Cyberpersons）· 按域名自动路由|
-| ⚡ **技术架构** | Cloudflare Workers · D1 数据库 · R2 存储 · Email Routing |
+| 模块 | 能力 |
+| --- | --- |
+| **临时邮箱** | 随机生成 · 随机人名 · 自定义前缀 · 多域名切换 · 历史邮箱 · 置顶/收藏 · 搜索 · 分页 |
+| **邮件接收** | 收件自动建箱 · 15 秒自动刷新 · HTML/纯文本渲染 · 验证码识别与一键复制 · 已读状态 · 删除/清空 · 原始 EML 下载 |
+| **邮件发送** | 在线写信 · 自定义发件人名称 · HTML 正文 · Resend / SendFlare / Cyberpersons 多渠道 · 按发件域名自动路由 · 发件记录 |
+| **转发与批量** | 单邮箱转发 · 批量转发 · 批量收藏 · 批量放行/禁止登录 · 批量清除转发 |
+| **用户与权限** | 超级管理员 / 管理员 / 普通用户 / 邮箱用户 / 访客五种角色 · 邮箱配额 · 发件权限 · 用户创建/编辑/删除 · 邮箱分配/取消分配 |
+| **前端体验** | 响应式布局 · 移动端底部导航 · 明暗主题 · Radix 无障碍组件 · Toast / 确认框 / 骨架屏 |
+| **演示模式** | `guest` 登录后使用浏览器内存 mock 数据，所有修改不落库，适合界面展示与功能体验 |
 
+## 技术栈
 
-## 版本历史
+| 层级 | 使用 |
+| --- | --- |
+| **前端** | React 19 · TypeScript · Vite 8 · Tailwind CSS v4 · Radix UI · Phosphor Icons |
+| **后端** | Cloudflare Workers · Hono |
+| **数据** | Cloudflare D1（邮箱/邮件/用户元数据）· R2（原始 EML 文件） |
+| **邮件** | Cloudflare Email Routing · postal-mime · Resend / SendFlare / Cyberpersons |
+| **认证** | JWT + HttpOnly Cookie · 基于角色的访问控制 |
+| **部署** | Wrangler · GitHub Actions |
 
-| 版本 | 主要更新 |
-|------|----------|
-| **V5.3.3** | 修复验证码把邮箱地址/链接里的数字误判 · 支持分组写法验证码 · 修复邮箱被管理员删除后界面残留（[#75](https://github.com/idinging/freemail/pull/75) [#76](https://github.com/idinging/freemail/pull/76)） |
-| **V5.3.2** | 安全修复：禁止认领他人已占用的邮箱地址，堵住跨用户邮箱接管（[issue #73](https://github.com/idinging/freemail/issues/73)） |
-| **V5.3.1** | 新增 Cyberpersons（CyberPanel Email Delivery）发件渠道|
-| **V5.3.0** | 发件模块抽象为 `src/email/providers/` · 新增 SendFlare 渠道· 按发件人域名自动路由 · `sent_emails` 表新增 `provider` 字段 |
-| **V5.2.0** | 引入 postal-mime 改进邮件解析 · 修复部分客户端中文乱码问题 |
-| **V5.1.0** | 邮箱别名规范化支持扩展，支持 `.` `+` `-` 三种分隔符切分 |
-| **V1.0~v4.0** | 邮箱生成 · 邮件接收 · 验证码提取  · 用户管理后台 · R2 存储 EML |
+## 项目结构
 
-## 部署配置
-
-### 快速开始
-
-1. **一键部署**：点击顶部按钮，按照 [部署指南](docs/yijianbushu.md) 完成配置
-2. **配置邮件路由**（收件必需）：域名 → Email Routing → Catch-all → 绑定 Worker
-3. **配置发件**（可选）：参考 [Resend 配置教程](docs/resend.md)、[SendFlare 配置教程](docs/sendflare.md) 或 [Cyberpersons 配置教程](docs/cyberpersons.md)，三者可同时启用
-
-> 使用 Git 集成部署时，请在 Workers → Settings → Variables 中手动配置环境变量
-
-### 本地运行
-
-本地运行适合调试前端页面、管理接口和发件逻辑。真实收信依赖 Cloudflare Email Routing，仍需要部署到 Cloudflare Workers 后才能完整验证。
-
-1. **安装依赖**
-
-```bash
-npm install
+```text
+.
+├─ src/                      # Cloudflare Worker 后端
+│  ├─ api/                   # REST API 业务接口
+│  ├─ db/                    # D1 数据访问
+│  ├─ email/                 # 收件、解析、转发
+│  │  └─ providers/          # Resend / SendFlare / Cyberpersons 适配
+│  ├─ middleware/            # 认证与请求中间件
+│  ├─ routes/                # auth / api / SPA 静态路由
+│  └─ server.js              # Worker 入口（fetch + email）
+├─ ui/                       # React 应用（Vite）
+│  ├─ src/features/          # 登录、首页、所有邮箱、单邮箱、用户管理
+│  ├─ src/components/        # 应用级组件
+│  ├─ src/lib/               # API Client、路由、格式化工具
+│  └─ src/demo/              # guest 演示模式 mock API
+├─ packages/ui/              # 共享设计系统（主题、Radix 组件、图标）
+├─ public/                   # 前端构建产物（由 npm run build 生成）
+├─ docs/                     # 部署、发件渠道与 API 文档
+├─ d1-init.sql               # D1 初始化脚本
+├─ wrangler.toml             # Workers / D1 / R2 / Assets 配置
+└─ package.json              # npm workspaces 与脚本
 ```
 
-2. **配置本地变量**
+## 快速开始
 
-按需修改 `wrangler.toml` 中的 `[vars]`、D1 和 R2 绑定。至少建议设置：
+### 前置条件
 
-```toml
-ADMIN_NAME = "admin"
-ADMIN_PASSWORD = "your_admin_password"
-JWT_TOKEN = "your_random_jwt_secret"
-MAIL_DOMAIN = "example.com"
-```
+- Node.js `^20.19.0` 或 `>=22.12.0`
+- Wrangler CLI，可通过 `npm install -g wrangler` 安装（或直接使用 `npx wrangler`）
+- Cloudflare 账号，以及已托管到 Cloudflare 的域名（接收邮件需要启用 Email Routing）
+- 已执行 `npx wrangler login`
+- 如需发件：至少准备一个 Resend / SendFlare / Cyberpersons API Key
 
-3. **初始化本地 D1 数据库**
+### 部署到 Cloudflare
 
-```bash
-npx wrangler d1 execute maill_free_db --local --file=./d1-init.sql
-```
+1. **克隆并安装依赖**
 
-如果你修改了 `wrangler.toml` 中的 `database_name`，请把上面的 `maill_free_db` 替换为你的数据库名称。
+   ```bash
+   git clone https://github.com/G1oow/freemail.git
+   cd freemail
+   npm ci
+   ```
 
-4. **启动本地开发服务**
+   `npm ci` 会执行 `prepare` 中的前端构建，产物输出到 `public/`。
 
-```bash
-npx wrangler dev
-```
+2. **创建 D1 数据库与 R2 存储桶**
 
-启动后访问 Wrangler 输出的本地地址即可。默认管理员账号为 `admin`，密码使用 `ADMIN_PASSWORD`。
+   ```bash
+   npx wrangler d1 create mail_free_db
+   npx wrangler r2 bucket create mail-eml
+   ```
+
+   将 D1 返回的 `database_id` 写入 `wrangler.toml`，并按需修改 `database_name`、`bucket_name` 与 Worker `name`。
+
+3. **初始化数据库**
+
+   ```bash
+   npx wrangler d1 execute mail_free_db --remote --file=./d1-init.sql
+   ```
+
+4. **配置环境变量**
+
+   敏感变量建议通过 Wrangler Secret 管理：
+
+   ```bash
+   npx wrangler secret put ADMIN_PASSWORD
+   npx wrangler secret put JWT_TOKEN
+   ```
+
+   非敏感变量可写入 `wrangler.toml` 的 `[vars]`：
+
+   ```toml
+   [vars]
+   ADMIN_NAME = "admin"
+   MAIL_DOMAIN = "mail.example.com"
+   SESSION_EXPIRE_DAYS = "7"
+   # GUEST_PASSWORD = "guest"   # 可选，启用访客演示登录
+   ```
+
+5. **构建并部署**
+
+   ```bash
+   npm run deploy
+   ```
+
+   `npm run deploy` 会先构建前端到 `public/`，再执行 `wrangler deploy`。
+
+6. **配置 Email Routing**
+
+   在 Cloudflare 控制台进入 **域名 → 电子邮件 → 电子邮件路由**，按提示启用并添加 MX/TXT 记录，然后将 **Catch-all** 动作设置为发送到本 Worker。未配置 Catch-all 时将无法接收邮件。
+
+> [!NOTE]
+> 仓库中的 `wrangler.toml` 是示例配置，部署前请将 D1 `database_id`、R2 `bucket_name` 和相关变量替换为你自己的资源。
+
+### 本地开发
+
+本地开发适合调试前端页面、管理接口和发件逻辑；真实收信依赖 Cloudflare Email Routing，仍需部署到 Worker 后才能完整验证。
+
+1. **安装依赖并初始化本地数据库**
+
+   ```bash
+   npm ci
+   npx wrangler d1 execute mail_free_db --local --file=./d1-init.sql
+   ```
+
+2. **创建本地变量文件**
+
+   在项目根目录创建 `.dev.vars`（已在 `.gitignore` 中忽略）：
+
+   ```bash
+   ADMIN_NAME="admin"
+   ADMIN_PASSWORD="your_admin_password"
+   JWT_TOKEN="your_random_jwt_secret"
+   MAIL_DOMAIN="example.com"
+   ```
+
+3. **启动 Worker 与 Vite**
+
+   ```bash
+   # 终端 1：Wrangler 本地 Worker（默认 http://127.0.0.1:8787）
+   npm run worker:dev
+
+   # 终端 2：Vite 开发服务器（默认 http://localhost:5173，/api 代理到 8787）
+   npm run dev
+   ```
+
+4. **仅预览前端界面（无需后端）**
+
+   ```bash
+   npm run dev
+   ```
+
+   打开 `http://localhost:5173/mock-preview.html`，页面会以 `guest` 演示模式运行，使用浏览器内存 mock 数据展示完整界面。
+
+## 配置说明
 
 ### 环境变量
 
-| 变量名 | 说明 | 必需 |
-|--------|------|------|
-| TEMP_MAIL_DB | D1 数据库绑定 | 是 |
-| MAIL_EML | R2 存储桶绑定 | 是 |
-| MAIL_DOMAIN | 邮箱域名，多个用逗号分隔 | 是 |
-| ADMIN_PASSWORD | 严格管理员密码 | 是 |
-| ADMIN_NAME | 严格管理员用户名（默认 `admin`） | 否 |
-| JWT_TOKEN | JWT 签名密钥 | 是 |
-| RESEND_API_KEY | Resend 发件密钥，支持多域名配置 | 否 |
-| SENDFLARE_API_KEY | SendFlare 发件密钥，格式同 Resend | 否 |
-| CYBERPERSONS_API_KEY | Cyberpersons 发件密钥，格式同 Resend | 否 |
-| FORWARD_RULES | 邮件转发规则 | 否 |
+| 变量 | 说明 | 必需 |
+| --- | --- | --- |
+| `TEMP_MAIL_DB` | D1 数据库绑定 | 是 |
+| `MAIL_EML` | R2 存储桶绑定 | 是 |
+| `MAIL_DOMAIN` | 邮箱域名，多个用逗号分隔 | 是 |
+| `ADMIN_NAME` | 管理员用户名，默认 `admin` | 否 |
+| `ADMIN_PASSWORD` | 管理员密码 | 是 |
+| `JWT_TOKEN` | JWT 签名密钥，建议使用足够长的随机字符串 | 是 |
+| `SESSION_EXPIRE_DAYS` | 登录会话有效期（天），默认 `7` | 否 |
+| `GUEST_PASSWORD` | 访客密码；设置后可用 `guest` 登录演示模式 | 否 |
+| `FORWARD_RULES` | 按前缀匹配的收件转发规则 | 否 |
+| `RESEND_API_KEY` | Resend 发件密钥 | 否 |
+| `SENDFLARE_API_KEY` | SendFlare 发件密钥 | 否 |
+| `CYBERPERSONS_API_KEY` | Cyberpersons 发件密钥 | 否 |
 
-<details>
-<summary><strong>RESEND_API_KEY / SENDFLARE_API_KEY / CYBERPERSONS_API_KEY 配置格式</strong></summary>
+### 发件渠道
 
-三个渠道密钥都支持相同的三种格式：
+| 渠道 | 环境变量 | 能力 |
+| --- | --- | --- |
+| Resend | `RESEND_API_KEY` | 发送、查询、修改定时、取消定时 |
+| SendFlare | `SENDFLARE_API_KEY` | 发送；不支持查询、修改定时、取消定时 |
+| Cyberpersons | `CYBERPERSONS_API_KEY` | 发送；不支持查询、修改定时、取消定时 |
+
+三个渠道的密钥都支持单密钥、域名键值对和 JSON 三种格式：
 
 ```bash
-# 单密钥（通配所有发件域名）
-RESEND_API_KEY="re_xxxxxxxxxxxxxxxxxxxxxxxx"
-SENDFLARE_API_KEY="live_xxxxxxxxxxxxxxxxxxxxxxxx"
-CYBERPERSONS_API_KEY="sk_lera_xxxxxxxxxxxxxxxxxxxxxxxx"
+# 单密钥：通配所有发件域名
+RESEND_API_KEY="re_xxxxxxxx"
 
-# 键值对格式（推荐，多域名独立计费 / 限额）
-RESEND_API_KEY="domain1.com=re_key1,domain2.com=re_key2"
-SENDFLARE_API_KEY="domain3.com=live_key3"
-CYBERPERSONS_API_KEY="domain4.com=sk_live_key4"
+# 域名键值对：多域名独立配置
+RESEND_API_KEY="re_key1,example.net=re_key2"
 
-# JSON格式
-RESEND_API_KEY='{"domain1.com":"re_key1","domain2.com":"re_key2"}'
+# JSON
+RESEND_API_KEY='{"example.com":"re_key1","example.net":"re_key2"}'
 ```
 
-**渠道路由规则**（三个渠道都配置时）：
+同时配置多个渠道时，按以下顺序选择：**SendFlare 域名命中 → Resend 域名命中 → Cyberpersons 域名命中 → SendFlare 单密钥兜底 → Resend 单密钥兜底 → Cyberpersons 单密钥兜底**。新增渠道请参考 [发件渠道适配文档](docs/provider-adapter.md)。
 
-1. SendFlare 键值对/JSON 命中发件人域名 → 走 SendFlare
-2. Resend 键值对/JSON 命中 → 走 Resend
-3. Cyberpersons 键值对/JSON 命中 → 走 Cyberpersons
-4. SendFlare 单密钥兜底 → 走 SendFlare
-5. Resend 单密钥兜底 → 走 Resend
-6. Cyberpersons 单密钥兜底 → 走 Cyberpersons
-7. 均未命中 → 报错「未找到域名对应的发件 API Key」
+### 邮件转发
 
-注意：SendFlare 与 Cyberpersons 暂不支持发件查询、修改 scheduled_at、取消已调度
-邮件，相关接口对这两个渠道发出的邮件会返回 400「SendFlare / Cyberpersons 渠道
-暂不支持此操作」。
-</details>
-
-<details>
-<summary><strong>如何接入新的发件渠道</strong></summary>
-
-发件模块已抽象到 `src/email/providers/`，新增渠道通常不需要改动前端或业务路由。适配步骤请参考 [发件渠道适配文档](docs/provider-adapter.md)。
-</details>
-
-<details>
-<summary><strong>FORWARD_RULES 配置格式</strong></summary>
-
-规则按前缀匹配，`*` 为兜底规则。
-
-⚠️ **重要**：转发目标邮箱必须在 Cloudflare 控制台中验证后才能使用：
-1. 进入 Cloudflare 控制台 → 域名 → 电子邮件 → 电子邮件路由
-2. 切换到「目标地址」选项卡
-3. 点击「添加目标地址」，输入转发目标邮箱
-4. 前往目标邮箱收取验证邮件并点击确认链接
-
-![转发目标地址验证](pic/resend/zhuanfa.png)
+- **单邮箱转发**：在邮箱设置中填写 `forward_to`，支持批量设置。
+- **全局规则**：通过 `FORWARD_RULES` 按收件人前缀匹配，`*` 为兜底规则：
 
 ```bash
-# 键值对格式
 FORWARD_RULES="vip=a@example.com,news=b@example.com,*=fallback@example.com"
-
-# JSON格式
-FORWARD_RULES='[{"prefix":"vip","email":"a@example.com"},{"prefix":"*","email":"fallback@example.com"}]'
-
-# 禁用转发
-FORWARD_RULES="" 或 "disabled" 或 "none"
 ```
-</details>
+
+> [!IMPORTANT]
+> 转发目标地址必须先在 Cloudflare 控制台的 **电子邮件路由 → 目标地址** 中完成验证，否则转发不会生效。
 
 ## 故障排除
 
-<details>
-<summary><strong>常见问题</strong></summary>
+- **收不到邮件**：确认域名已启用 Email Routing、MX 记录已生效，且 Catch-all 指向本 Worker；检查 `MAIL_DOMAIN` 是否包含收件域名。
+- **数据库错误**：确认 D1 绑定名为 `TEMP_MAIL_DB`、`wrangler.toml` 中的 `database_id` 正确，并已执行 `d1-init.sql`。
+- **无法登录**：确认 `ADMIN_PASSWORD` 与 `JWT_TOKEN` 已设置且非空；清理浏览器 Cookie 后重试。
+- **发件失败**：检查对应渠道的 API Key 与发件域名配置，确认发件域名已在邮件服务商处验证。
+- **页面空白或资源 404**：重新执行 `npm run build`，确认 `wrangler.toml` 的 `[assets]` 指向 `public`，并清理 Cloudflare 缓存。
 
-1. **邮件接收不到**：检查 Email Routing 配置、MX 记录、MAIL_DOMAIN 变量
-2. **数据库连接错误**：确认 D1 绑定名为 `TEMP_MAIL_DB`，检查 database_id
-3. **登录问题**：确认 ADMIN_PASSWORD 和 JWT_TOKEN 已设置，清除浏览器缓存
-4. **界面显示异常**：检查静态资源路径，查看浏览器控制台错误
-</details>
+## 常用脚本
 
-<details>
-<summary><strong>调试技巧</strong></summary>
+| 命令 | 说明 |
+| --- | --- |
+| `npm run dev` | 启动 Vite 前端开发服务器 |
+| `npm run build` | 构建前端到 `public/` |
+| `npm run typecheck` | 对 `packages/ui` 与 `ui` 执行 TypeScript 类型检查 |
+| `npm run worker:dev` | 启动 Wrangler 本地 Worker |
+| `npm run deploy` | 构建前端并部署到 Cloudflare Workers |
+| `node src/test/test_code_extraction.js` | 运行验证码提取测试 |
 
-```bash
-# 本地调试
-wrangler dev
+## API
 
-# 查看实时日志
-wrangler tail
+所有业务接口位于 `/api/*`，使用 HttpOnly Cookie 维持登录态；根管理员可使用 `Authorization: Bearer <JWT_TOKEN>` 或 `X-Admin-Token: <JWT_TOKEN>` 直接访问受保护接口。完整的请求参数、响应结构与错误码见 [API 接口文档](docs/api.md)。
 
-# 检查数据库
-wrangler d1 execute TEMP_MAIL_DB --command "SELECT * FROM mailboxes LIMIT 10"
-```
-</details>
+## 关于本项目
 
-## 注意事项
+本项目 fork 自 [idinging/freemail](https://github.com/idinging/freemail)，沿用其 Apache-2.0 许可与后端能力。相比上游，本仓库的主要改动是：
 
-- **静态资源缓存**：更新后在 Cloudflare 控制台 Purge Everything，浏览器强制刷新
-- **R2/D1 费用**：有免费额度限制，建议定期清理过期邮件
-- **安全**：生产环境务必修改默认的 `ADMIN_PASSWORD` 和 `JWT_TOKEN`
+- 前端整体迁移为 React 19 + TypeScript + Vite 单页应用，移除原有 `public/` 多页 HTML/CSS/原生 JS。
+- 新增 `packages/ui` 共享设计系统，统一主题令牌、Radix 基础组件与交互反馈。
+- 页面路由统一为 `/login`、`/`、`/mailbox`、`/mailboxes`、`/admin`，旧版 `.html` 地址自动 301 到新路由。
+- 构建与部署链路改为先在 CI 中构建前端，再由 Worker Assets 托管 `public/` 产物。
+- 新增 `/mock-preview.html` 本地演示入口，无需后端即可预览完整界面。
 
-## 自动部署
+上游 README 中的演示地址、截图、联系方式与赞赏信息属于原项目，不适用于本仓库。感谢 [idinging/freemail](https://github.com/idinging/freemail) 及所有上游贡献者。
 
-本项目支持 GitHub Actions 自动部署到 Cloudflare Workers。详细配置说明请参考 [自动部署指南](docs/action-deployment.md)。
+## 相关文档
 
-## 感谢贡献者
-
-感谢 [sarsanta](https://github.com/sarsanta) 贡献的 GitHub Actions 自动部署功能！
-
-感谢 [oxygen](https://github.com/daimiaopeng) 贡献的权限越权漏洞及其修复
-
-感谢 [herongcan](https://github.com/herongcan) 贡献的验证码误判修复（[#75](https://github.com/idinging/freemail/pull/75)）与已删邮箱残留状态修复（[#76](https://github.com/idinging/freemail/pull/76)）
-
-## Star History
-
-<a href="https://www.star-history.com/?repos=idinging%2Ffreemail&type=date&legend=top-left">
- <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=idinging/freemail&type=date&theme=dark&legend=top-left&sealed_token=FzUojQuGdiAUQRRZmcDq3RJT2paNvsRPT5M7pH89byZxdeib7cQ7hmEC5IBnMRiXH26fjzGuZ6bEvpOTgT9kn-2FvpTTRj47r9y-kzpd0PyNRAKH-bSpqw" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=idinging/freemail&type=date&legend=top-left&sealed_token=FzUojQuGdiAUQRRZmcDq3RJT2paNvsRPT5M7pH89byZxdeib7cQ7hmEC5IBnMRiXH26fjzGuZ6bEvpOTgT9kn-2FvpTTRj47r9y-kzpd0PyNRAKH-bSpqw" />
-   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=idinging/freemail&type=date&legend=top-left&sealed_token=FzUojQuGdiAUQRRZmcDq3RJT2paNvsRPT5M7pH89byZxdeib7cQ7hmEC5IBnMRiXH26fjzGuZ6bEvpOTgT9kn-2FvpTTRj47r9y-kzpd0PyNRAKH-bSpqw" />
- </picture>
-</a>
-
-## 联系方式
-
-- 微信：`iYear1213`
-
-## Buy me a coffee
-
-如果你觉得本项目对你有帮助，欢迎赞赏支持：
-
-<p align="left">
-  <img src="pic/alipay.jpg" alt="支付宝赞赏码" height="400" />
-  <img src="pic/weichat.jpg" alt="微信赞赏码" height="400" />
-</p>
-
-## 许可证
-
-Apache-2.0 license
+- [API 接口文档](docs/api.md)
+- [GitHub Actions 自动部署](docs/action-deployment.md)
+- [Resend 发件配置](docs/resend.md)
+- [SendFlare 发件配置](docs/sendflare.md)
+- [Cyberpersons 发件配置](docs/cyberpersons.md)
+- [发件渠道适配](docs/provider-adapter.md)

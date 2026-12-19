@@ -1,247 +1,289 @@
-# Freemail - Temporary Email Service
+<div align="center">
 
-[![Deploy to Cloudflare Workers](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/idinging/freemail)
+<img src="ui/static/favicon.svg" alt="Freemail logo" width="72" height="72" />
 
-🇬🇧 English | 🌐 [中文](README.md)
+# Freemail
 
-An open-source **temporary email service** built on Cloudflare Workers + D1 + R2, featuring a decoupled frontend and backend, RESTful API support, and full functionality including email receiving, sending, forwarding, and user management.
+**A temporary email service built on Cloudflare Workers**
 
-**Current version: V5.3.3** - Fixed verification-code false positives and grouped code extraction · Fixed stale UI after a mailbox is deleted.
+Receive · Send · Forward · Multi-user management · React 19 SPA
 
-`This email service supports automatic mailbox creation upon receiving emails. Forwarding target email addresses must be verified in Cloudflare Email Addresses.`
+[![Cloudflare Workers](https://img.shields.io/badge/Cloudflare-Workers-F38020?style=flat-square&logo=cloudflare&logoColor=white)](https://workers.cloudflare.com/)
+[![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=black)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Vite](https://img.shields.io/badge/Vite-8-646CFF?style=flat-square&logo=vite&logoColor=white)](https://vite.dev/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-v4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+[![GitHub](https://img.shields.io/badge/GitHub-G1oow%2Ffreemail-181717?style=flat-square&logo=github)](https://github.com/G1oow/freemail)
 
-📖 **[One-Click Deployment Guide](docs/yijianbushu.md)** | 🤖 **[GitHub Actions Deployment Guide](docs/action-deployment.md)** | 📬 **[Resend Sending Config](docs/resend.md)** | 🚀 **[SendFlare Sending Config](docs/sendflare.md)** | ☁️ **[Cyberpersons Sending Config](docs/cyberpersons.md)** | 🧩 **[Provider Adapter](docs/provider-adapter.md)** | 📚 **[API Docs](docs/api.md)**
+[Features](#features) · [Tech Stack](#tech-stack) · [Project Structure](#project-structure) · [Getting Started](#getting-started) · [Local Development](#local-development) · [Configuration](#configuration) · [API Docs](docs/api.md) · [中文](README.md)
 
-## 📸 Project Showcase
+</div>
 
-### Demo: https://freemail.cq.de5.net
+This project is a fork of [idinging/freemail](https://github.com/idinging/freemail). The frontend has been rebuilt from a multi-page HTML/CSS/vanilla-JS application into a **React 19 + TypeScript + Vite + Tailwind CSS v4 + Radix UI** single-page application with a shared `packages/ui` design system. The backend remains **Cloudflare Workers + Hono + D1 + R2**, and the `/api/*` contract is unchanged.
 
-### Demo Account: guest
-### Demo Password: guest
+## Screenshots
 
-### Screenshots
+| Home (light) | Home (dark) |
+| --- | --- |
+| <img src="pic/readme/home-light.png" alt="Home light theme" width="100%" /> | <img src="pic/readme/home-dark.png" alt="Home dark theme" width="100%" /> |
 
-| Home | All Mailboxes |
-|------|---------------|
-| ![Home](./pic/light/shouye.png) | ![All Mailboxes](./pic/light/suoyouyouxiang.png) |
-
-| User Management | Single Mailbox Login |
-|-----------------|---------------------|
-| ![User Management](./pic/light/yonghuguanli.png) | ![Single Mailbox Login](./pic/dange邮箱登录.png) |
-
-[Light Mode Showcase](docs/zhanshi-light.md) | [Dark Mode Showcase](docs/zhanshi-dark.md)
+| All Mailboxes | User Management |
+| --- | --- |
+| <img src="pic/readme/mailboxes-light.png" alt="All mailboxes" width="100%" /> | <img src="pic/readme/admin-light.png" alt="User management" width="100%" /> |
 
 ## Features
 
-| Category | Features |
-|----------|----------|
-| 📧 **Mailbox Management** | Random temporary email generation · Multi-domain support · Pin/favorite · History · Mailbox search |
-| 💌 **Email Features** | Real-time receiving · Auto-refresh · Smart verification code extraction · HTML/plain text · Email forwarding |
-| ✉️ **Sending Support** | Multi-channel sending (Resend / SendFlare / Cyberpersons) · Automatic domain-based routing · Multi-domain keys · Batch sending · Sending history |
-| ⚡ **Tech Stack** | Cloudflare Workers · D1 Database · R2 Storage · Email Routing |
+| Module | Capabilities |
+| --- | --- |
+| **Mailboxes** | Random generation · Random name · Custom prefix · Multiple domains · History · Pin/favorite · Search · Pagination |
+| **Receiving** | Auto-create mailbox on inbound mail · 15-second auto-refresh · HTML/plain-text rendering · Verification-code extraction with one-click copy · Read state · Delete/clear · Raw EML download |
+| **Sending** | Compose in the browser · Custom sender name · HTML body · Resend / SendFlare / Cyberpersons · Automatic domain-based routing · Sent history |
+| **Forwarding & batch** | Per-mailbox forwarding · Batch forwarding · Batch favorite · Batch allow/deny login · Batch clear forwarding |
+| **Users & permissions** | Super admin / admin / user / mailbox / guest roles · Mailbox quota · Send permission · User create/edit/delete · Mailbox assignment/unassignment |
+| **Frontend UX** | Responsive layout · Mobile bottom navigation · Light/dark theme · Accessible Radix components · Toast / confirm dialog / skeleton |
+| **Demo mode** | `guest` uses an in-browser mock API; changes are in-memory only, ideal for UI preview and evaluation |
 
-## Version History
+## Tech Stack
 
-| Version | Key Updates |
-|---------|-------------|
-| **V5.3.3** | Verification codes are no longer taken from email addresses / links · Grouped formats (`458-291`, `12 34 56`) are extracted · Stale UI after an admin deletes a mailbox is fixed ([#75](https://github.com/idinging/freemail/pull/75) [#76](https://github.com/idinging/freemail/pull/76)) |
-| **V5.3.2** | Security fix: reject claiming an address already owned by another user · Atomic conditional insert prevents cross-user mailbox takeover ([issue #73](https://github.com/idinging/freemail/issues/73)) |
-| **V5.3.1** | New Cyberpersons (CyberPanel Email Delivery) sending channel · Three-tier routing (SendFlare → Resend → Cyberpersons) · Cyberpersons API adaptation (single-string recipient, independent from_name, message_id extraction) |
-| **V5.3.0** | Sending module abstracted to `src/email/providers/` · New SendFlare channel (based on `sendflare-sdk-ts`) · Automatic Resend / SendFlare routing by sender domain · `sent_emails` table adds `provider` field |
-| **V5.2.0** | Introduced postal-mime for improved email parsing · Fixed Chinese character garbled text in some clients |
-| **V5.1.0** | Mailbox alias normalization support extended with `.`, `+`, `-` separators |
-| **V1.0~v4.0** | Mailbox generation · Email receiving · Verification code extraction · User management admin panel · R2 EML storage |
+| Layer | Technology |
+| --- | --- |
+| **Frontend** | React 19 · TypeScript · Vite 8 · Tailwind CSS v4 · Radix UI · Phosphor Icons |
+| **Backend** | Cloudflare Workers · Hono |
+| **Data** | Cloudflare D1 (mailbox/message/user metadata) · R2 (raw EML files) |
+| **Email** | Cloudflare Email Routing · postal-mime · Resend / SendFlare / Cyberpersons |
+| **Auth** | JWT + HttpOnly cookie · Role-based access control |
+| **Deployment** | Wrangler · GitHub Actions |
 
-## Deployment Configuration
+## Project Structure
 
-### Quick Start
+```text
+.
+├─ src/                      # Cloudflare Worker backend
+│  ├─ api/                   # REST API handlers
+│  ├─ db/                    # D1 data access
+│  ├─ email/                 # Receiving, parsing, forwarding
+│  │  └─ providers/          # Resend / SendFlare / Cyberpersons adapters
+│  ├─ middleware/            # Auth and request middleware
+│  ├─ routes/                # auth / api / SPA static routes
+│  └─ server.js              # Worker entry (fetch + email)
+├─ ui/                       # React application (Vite)
+│  ├─ src/features/          # Login, home, mailboxes, mailbox, admin
+│  ├─ src/components/        # Application-level components
+│  ├─ src/lib/               # API client, routing, formatting utilities
+│  └─ src/demo/              # Guest demo-mode mock API
+├─ packages/ui/              # Shared design system (theme, Radix components, icons)
+├─ public/                   # Frontend build output (generated by npm run build)
+├─ docs/                     # Deployment, provider and API documentation
+├─ d1-init.sql               # D1 initialization script
+├─ wrangler.toml             # Workers / D1 / R2 / Assets configuration
+└─ package.json              # npm workspaces and scripts
+```
 
-1. **One-Click Deploy**: Click the button above and follow the [Deployment Guide](docs/yijianbushu.md)
-2. **Configure Email Routing** (required for receiving): Domain → Email Routing → Catch-all → Bind Worker
-3. **Configure Sending** (optional): Refer to [Resend Guide](docs/resend.md), [SendFlare Guide](docs/sendflare.md), or [Cyberpersons Guide](docs/cyberpersons.md). All three can be enabled simultaneously.
+## Getting Started
 
-> When deploying via Git integration, manually configure environment variables in Workers → Settings → Variables.
+### Prerequisites
+
+- Node.js `^20.19.0` or `>=22.12.0`
+- Wrangler CLI, installed with `npm install -g wrangler` (or use `npx wrangler`)
+- A Cloudflare account and a domain managed by Cloudflare (Email Routing is required for receiving mail)
+- Run `npx wrangler login`
+- For sending: at least one API key from Resend, SendFlare or Cyberpersons
+
+### Deploy to Cloudflare
+
+1. **Clone and install dependencies**
+
+   ```bash
+   git clone https://github.com/G1oow/freemail.git
+   cd freemail
+   npm ci
+   ```
+
+   `npm ci` also runs the frontend build through the `prepare` script and writes the output to `public/`.
+
+2. **Create a D1 database and an R2 bucket**
+
+   ```bash
+   npx wrangler d1 create mail_free_db
+   npx wrangler r2 bucket create mail-eml
+   ```
+
+   Put the returned D1 `database_id` into `wrangler.toml`, and adjust `database_name`, `bucket_name` and the Worker `name` if needed.
+
+3. **Initialize the database**
+
+   ```bash
+   npx wrangler d1 execute mail_free_db --remote --file=./d1-init.sql
+   ```
+
+4. **Configure environment variables**
+
+   Store secrets with Wrangler Secret:
+
+   ```bash
+   npx wrangler secret put ADMIN_PASSWORD
+   npx wrangler secret put JWT_TOKEN
+   ```
+
+   Non-sensitive variables can go into the `[vars]` section of `wrangler.toml`:
+
+   ```toml
+   [vars]
+   ADMIN_NAME = "admin"
+   MAIL_DOMAIN = "mail.example.com"
+   SESSION_EXPIRE_DAYS = "7"
+   # GUEST_PASSWORD = "guest"   # optional, enables guest demo login
+   ```
+
+5. **Build and deploy**
+
+   ```bash
+   npm run deploy
+   ```
+
+   `npm run deploy` builds the frontend into `public/` and then runs `wrangler deploy`.
+
+6. **Configure Email Routing**
+
+   In the Cloudflare dashboard, open **Domain → Email → Email Routing**, enable it and add the requested MX/TXT records, then set the **Catch-all** action to this Worker. Inbound mail will not work without the Catch-all rule.
+
+> [!NOTE]
+> `wrangler.toml` in this repository is an example configuration. Replace the D1 `database_id`, R2 `bucket_name` and related variables with your own resources before deploying.
 
 ### Local Development
 
-Local development is suitable for debugging the frontend, admin API, and sending logic. Real email receiving still depends on Cloudflare Email Routing, so deployment to Cloudflare Workers is required for full verification.
+Local development is suitable for the UI, admin API and sending logic. Real inbound mail still depends on Cloudflare Email Routing and must be verified on a deployed Worker.
 
-1. **Install Dependencies**
+1. **Install dependencies and initialize the local database**
 
-```bash
-npm install
-```
+   ```bash
+   npm ci
+   npx wrangler d1 execute mail_free_db --local --file=./d1-init.sql
+   ```
 
-2. **Configure Local Variables**
+2. **Create a local variables file**
 
-Modify `[vars]`, D1, and R2 bindings in `wrangler.toml` as needed. At minimum, set:
+   Create `.dev.vars` in the project root (already ignored by `.gitignore`):
 
-```toml
-ADMIN_NAME = "admin"
-ADMIN_PASSWORD = "your_admin_password"
-JWT_TOKEN = "your_random_jwt_secret"
-MAIL_DOMAIN = "example.com"
-```
+   ```bash
+   ADMIN_NAME="admin"
+   ADMIN_PASSWORD="your_admin_password"
+   JWT_TOKEN="your_random_jwt_secret"
+   MAIL_DOMAIN="example.com"
+   ```
 
-3. **Initialize Local D1 Database**
+3. **Start the Worker and Vite**
 
-```bash
-npx wrangler d1 execute maill_free_db --local --file=./d1-init.sql
-```
+   ```bash
+   # Terminal 1: local Worker (default http://127.0.0.1:8787)
+   npm run worker:dev
 
-If you changed `database_name` in `wrangler.toml`, replace `maill_free_db` with your database name.
+   # Terminal 2: Vite dev server (default http://localhost:5173, /api proxied to 8787)
+   npm run dev
+   ```
 
-4. **Start Local Development Server**
+4. **Preview the frontend without a backend**
 
-```bash
-npx wrangler dev
-```
+   ```bash
+   npm run dev
+   ```
 
-After starting, access the local URL output by Wrangler. Default admin account is `admin`, password is `ADMIN_PASSWORD`.
+   Open `http://localhost:5173/mock-preview.html` to run the complete UI in `guest` demo mode with in-memory mock data.
+
+## Configuration
 
 ### Environment Variables
 
 | Variable | Description | Required |
-|----------|-------------|----------|
-| TEMP_MAIL_DB | D1 database binding | Yes |
-| MAIL_EML | R2 storage bucket binding | Yes |
-| MAIL_DOMAIN | Email domain(s), comma-separated for multiple | Yes |
-| ADMIN_PASSWORD | Admin password | Yes |
-| ADMIN_NAME | Admin username (default `admin`) | No |
-| JWT_TOKEN | JWT signing secret | Yes |
-| RESEND_API_KEY | Resend sending key, supports multi-domain config | No |
-| SENDFLARE_API_KEY | SendFlare sending key, same format as Resend | No |
-| CYBERPERSONS_API_KEY | Cyberpersons sending key, same format as Resend | No |
-| FORWARD_RULES | Email forwarding rules | No |
+| --- | --- | --- |
+| `TEMP_MAIL_DB` | D1 database binding | Yes |
+| `MAIL_EML` | R2 bucket binding | Yes |
+| `MAIL_DOMAIN` | Mailbox domain(s), comma-separated | Yes |
+| `ADMIN_NAME` | Admin username, defaults to `admin` | No |
+| `ADMIN_PASSWORD` | Admin password | Yes |
+| `JWT_TOKEN` | JWT signing secret; use a long random string | Yes |
+| `SESSION_EXPIRE_DAYS` | Session lifetime in days, defaults to `7` | No |
+| `GUEST_PASSWORD` | Guest password; enables `guest` demo login when set | No |
+| `FORWARD_RULES` | Prefix-based inbound forwarding rules | No |
+| `RESEND_API_KEY` | Resend sending key | No |
+| `SENDFLARE_API_KEY` | SendFlare sending key | No |
+| `CYBERPERSONS_API_KEY` | Cyberpersons sending key | No |
 
-<details>
-<summary><strong>RESEND_API_KEY / SENDFLARE_API_KEY / CYBERPERSONS_API_KEY Configuration Format</strong></summary>
+### Sending Providers
 
-All three channels support the same three configuration formats:
+| Provider | Environment variable | Capabilities |
+| --- | --- | --- |
+| Resend | `RESEND_API_KEY` | Send, query, reschedule, cancel |
+| SendFlare | `SENDFLARE_API_KEY` | Send only; query, reschedule and cancel are unsupported |
+| Cyberpersons | `CYBERPERSONS_API_KEY` | Send only; query, reschedule and cancel are unsupported |
+
+All three providers accept a single key, a domain-to-key list, or JSON:
 
 ```bash
-# Single key (wildcard for all sending domains)
-RESEND_API_KEY="re_xxxxxxxxxxxxxxxxxxxxxxxx"
-SENDFLARE_API_KEY="live_xxxxxxxxxxxxxxxxxxxxxxxx"
-CYBERPERSONS_API_KEY="sk_lera_xxxxxxxxxxxxxxxxxxxxxxxx"
+# Single key: wildcard for all sending domains
+RESEND_API_KEY="re_xxxxxxxx"
 
-# Key-value pairs (recommended, for multi-domain independent billing / limits)
-RESEND_API_KEY="domain1.com=re_key1,domain2.com=re_key2"
-SENDFLARE_API_KEY="domain3.com=live_key3"
-CYBERPERSONS_API_KEY="domain4.com=sk_live_key4"
+# Domain-to-key pairs: independent keys per domain
+RESEND_API_KEY="re_key1,example.net=re_key2"
 
-# JSON format
-RESEND_API_KEY='{"domain1.com":"re_key1","domain2.com":"re_key2"}'
+# JSON
+RESEND_API_KEY='{"example.com":"re_key1","example.net":"re_key2"}'
 ```
 
-**Channel Routing Rules** (when all three channels are configured):
+When multiple providers are configured, routing order is: **SendFlare domain match → Resend domain match → Cyberpersons domain match → SendFlare single-key fallback → Resend single-key fallback → Cyberpersons single-key fallback**. See [Provider Adapter Docs](docs/provider-adapter.md) for adding a new provider.
 
-1. SendFlare key-value/JSON matches sender domain → Use SendFlare
-2. Resend key-value/JSON matches → Use Resend
-3. Cyberpersons key-value/JSON matches → Use Cyberpersons
-4. SendFlare single key fallback → Use SendFlare
-5. Resend single key fallback → Use Resend
-6. Cyberpersons single key fallback → Use Cyberpersons
-7. None matched → Error: "No sending API Key found for the domain"
+### Forwarding
 
-Note: SendFlare and Cyberpersons do not currently support sending query, modifying `scheduled_at`, or canceling scheduled emails. Related API endpoints will return 400 "SendFlare / Cyberpersons channel does not support this operation" for emails sent via these channels.
-</details>
-
-<details>
-<summary><strong>How to Add a New Sending Channel</strong></summary>
-
-The sending module has been abstracted to `src/email/providers/`. Adding a new channel usually requires no changes to the frontend or business routes. See [Provider Adapter Docs](docs/provider-adapter.md) for adaptation steps.
-</details>
-
-<details>
-<summary><strong>FORWARD_RULES Configuration Format</strong></summary>
-
-Rules are matched by prefix, with `*` as the catch-all rule.
-
-⚠️ **Important**: Forwarding target email addresses must be verified in the Cloudflare console before use:
-1. Go to Cloudflare Console → Domain → Email → Email Routing
-2. Switch to "Destination Addresses" tab
-3. Click "Add Destination Address" and enter the forwarding target
-4. Go to the target mailbox and click the confirmation link in the verification email
-
-![Forwarding Target Address Verification](pic/resend/zhuanfa.png)
+- **Per-mailbox forwarding**: set `forward_to` from the mailbox settings; batch operations are supported.
+- **Global rules**: `FORWARD_RULES` matches the recipient local part by prefix, with `*` as the fallback:
 
 ```bash
-# Key-value format
 FORWARD_RULES="vip=a@example.com,news=b@example.com,*=fallback@example.com"
-
-# JSON format
-FORWARD_RULES='[{"prefix":"vip","email":"a@example.com"},{"prefix":"*","email":"fallback@example.com"}]'
-
-# Disable forwarding
-FORWARD_RULES="" or "disabled" or "none"
 ```
-</details>
+
+> [!IMPORTANT]
+> Forwarding destinations must be verified in **Email Routing → Destination addresses** in the Cloudflare dashboard before they can receive forwarded mail.
 
 ## Troubleshooting
 
-<details>
-<summary><strong>Common Issues</strong></summary>
+- **No inbound mail**: verify Email Routing is enabled, MX records are live, and the Catch-all rule points to this Worker; check that `MAIL_DOMAIN` includes the receiving domain.
+- **Database errors**: confirm the D1 binding is named `TEMP_MAIL_DB`, the `database_id` in `wrangler.toml` is correct, and `d1-init.sql` has been executed.
+- **Cannot log in**: confirm `ADMIN_PASSWORD` and `JWT_TOKEN` are set and non-empty; clear browser cookies and retry.
+- **Sending fails**: check the provider API key and sender-domain configuration, and verify the domain with the email provider.
+- **Blank page or 404 assets**: run `npm run build` again, make sure `[assets]` points to `public` in `wrangler.toml`, and purge the Cloudflare cache.
 
-1. **Emails not being received**: Check Email Routing configuration, MX records, and MAIL_DOMAIN variable
-2. **Database connection errors**: Confirm D1 binding is `TEMP_MAIL_DB` and check database_id
-3. **Login issues**: Verify ADMIN_PASSWORD and JWT_TOKEN are set, clear browser cache
-4. **UI display issues**: Check static resource paths and browser console errors
-</details>
+## Scripts
 
-<details>
-<summary><strong>Debugging Tips</strong></summary>
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the Vite dev server |
+| `npm run build` | Build the frontend into `public/` |
+| `npm run typecheck` | Type-check `packages/ui` and `ui` |
+| `npm run worker:dev` | Start the local Wrangler Worker |
+| `npm run deploy` | Build the frontend and deploy to Cloudflare Workers |
+| `node src/test/test_code_extraction.js` | Run the verification-code extraction tests |
 
-```bash
-# Local debugging
-wrangler dev
+## API
 
-# Check database
-wrangler d1 execute TEMP_MAIL_DB --command "SELECT * FROM mailboxes LIMIT 10"
-```
-</details>
+All business endpoints live under `/api/*` and use an HttpOnly cookie for sessions. A root admin may also call protected endpoints with `Authorization: Bearer <JWT_TOKEN>` or `X-Admin-Token: <JWT_TOKEN>`. See the [API documentation](docs/api.md) for request/response schemas and error codes.
 
-## Notes
+## About This Project
 
-- **Static Asset Cache**: After updates, Purge Everything in the Cloudflare console and force-refresh the browser
-- **R2/D1 Costs**: Free quota limits apply; regularly clean up expired emails
-- **Security**: Always change the default `ADMIN_PASSWORD` and `JWT_TOKEN` in production
+This project is forked from [idinging/freemail](https://github.com/idinging/freemail) and keeps its Apache-2.0 license and backend capabilities. The main changes in this repository are:
 
-## Automatic Deployment
+- The frontend was migrated to a React 19 + TypeScript + Vite SPA; the previous multi-page HTML/CSS/vanilla-JS frontend was removed from `public/`.
+- A shared `packages/ui` design system was added for theme tokens, Radix primitives and interaction feedback.
+- Pages now use the `/login`, `/`, `/mailbox`, `/mailboxes` and `/admin` routes; legacy `.html` URLs redirect with HTTP 301.
+- The build and deployment pipeline now builds the frontend in CI and serves the `public/` output through Worker Assets.
+- A local `/mock-preview.html` entry was added for previewing the full UI without a backend.
 
-This project supports automatic deployment to Cloudflare Workers via GitHub Actions. See the [Automatic Deployment Guide](docs/action-deployment.md) for details.
+Demo URLs, screenshots, contact details and donation information in the upstream README belong to the original project and do not apply to this repository. Thanks to [idinging/freemail](https://github.com/idinging/freemail) and all upstream contributors.
 
-## Contributors
+## Documentation
 
-Thanks to [sarsanta](https://github.com/sarsanta) for contributing the GitHub Actions automatic deployment feature!
-
-Thanks to [oxygen](https://github.com/daimiaopeng) for contributing the privilege escalation vulnerability fix.
-
-Thanks to [herongcan](https://github.com/herongcan) for fixing the verification-code false positive ([#75](https://github.com/idinging/freemail/pull/75)) and the stale state left behind by deleted mailboxes ([#76](https://github.com/idinging/freemail/pull/76)).
-
-## Star History
-
-<a href="https://www.star-history.com/?repos=idinging%2Ffreemail&type=date&legend=top-left">
- <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=idinging/freemail&type=date&theme=dark&legend=top-left&sealed_token=FzUojQuGdiAUQRRZmcDq3RJT2paNvsRPT5M7pH89byZxdeib7cQ7hmEC5IBnMRiXH26fjzGuZ6bEvpOTgT9kn-2FvpTTRj47r9y-kzpd0PyNRAKH-bSpqw" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=idinging/freemail&type=date&legend=top-left&sealed_token=FzUojQuGdiAUQRRZmcDq3RJT2paNvsRPT5M7pH89byZxdeib7cQ7hmEC5IBnMRiXH26fjzGuZ6bEvpOTgT9kn-2FvpTTRj47r9y-kzpd0PyNRAKH-bSpqw" />
-   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=idinging/freemail&type=date&legend=top-left&sealed_token=FzUojQuGdiAUQRRZmcDq3RJT2paNvsRPT5M7pH89byZxdeib7cQ7hmEC5IBnMRiXH26fjzGuZ6bEvpOTgT9kn-2FvpTTRj47r9y-kzpd0PyNRAKH-bSpqw" />
- </picture>
-</a>
-
-## Contact
-
-- WeChat: `iYear1213`
-
-## Buy me a coffee
-
-If you find this project useful, consider supporting with a donation:
-
-<p align="left">
-  <img src="pic/alipay.jpg" alt="Alipay QR" height="400" />
-  <img src="pic/weichat.jpg" alt="WeChat QR" height="400" />
-</p>
-
-## License
-
-Apache-2.0 license
+- [API Reference](docs/api.md)
+- [GitHub Actions Deployment](docs/action-deployment.md)
+- [Resend Configuration](docs/resend.md)
+- [SendFlare Configuration](docs/sendflare.md)
+- [Cyberpersons Configuration](docs/cyberpersons.md)
+- [Provider Adapter Guide](docs/provider-adapter.md)

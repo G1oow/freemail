@@ -5,7 +5,10 @@ on:
     branches: [ main ]
     paths:
       - "src/**"
-      - "public/**"
+      - "ui/**"
+      - "packages/**"
+      - "package.json"
+      - "package-lock.json"
       - "wrangler.toml"
   workflow_dispatch:
 
@@ -42,11 +45,14 @@ jobs:
       - name: ⚙️ 设置 Node.js / Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "22"
           cache: "npm"
 
       - name: 📦 安装项目依赖 / Install project dependencies
         run: npm ci
+
+      - name: 🧩 构建前端 / Build frontend
+        run: npm run build
 
       - name: 📦 安装 Wrangler / Install Wrangler
         run: npm install -g wrangler
